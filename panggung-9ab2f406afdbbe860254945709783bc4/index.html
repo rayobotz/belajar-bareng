@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buka Konci — Belajar Bareng Obotz</title>
+<style>
+:root{--teal:#0f766e;--teal2:#115e59;--emas:#f59e0b;--bg:#0b2220;--panel:#fefef8;--card:#f0fdfa;--line:#99f6e4;--dark:#1c2420;--grey:#555}
+*{box-sizing:border-box}
+body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans",sans-serif;margin:0;padding:0 16px 22px;font-size:19px;line-height:1.5;color:var(--dark);
+ background:radial-gradient(1100px 480px at 50% -120px, #14655c 0%, #0b2220 55%, #071816 100%);min-height:100vh}
+.wrap{max-width:900px;margin:0 auto}
+.panggung{color:#fff;text-align:center;padding:20px 10px 4px;position:relative}
+.panggung h1{font-size:32px;margin:0;letter-spacing:.5px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.panggung .sub{color:#ccfbf1;font-size:15.5px}
+.lampu{height:8px;border-radius:99px;margin:12px auto 2px;max-width:640px;background:repeating-linear-gradient(90deg,#fbbf24 0 14px,#0f766e 14px 28px);opacity:.85;animation:kedip 1.6s infinite alternate}
+@keyframes kedip{from{filter:brightness(.75)}to{filter:brightness(1.25)}}
+.panel{background:var(--panel);border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+h2{color:var(--teal);font-size:23px;margin:16px 0 8px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--teal);background:#fff;color:var(--teal);padding:8px 16px;margin:3px;transition:transform .08s}
+button:active{transform:scale(.96)}
+button.utama{background:var(--teal);color:#fff;font-weight:700}
+button.pilih{font-size:21px;padding:9px 18px}
+button.pilih.on{background:var(--teal);color:#fff;font-weight:700}
+button:disabled{opacity:.38;cursor:not-allowed}
+button.besar{font-size:24px;padding:14px 30px}
+button.buka{background:linear-gradient(180deg,#f59e0b,#d97706);border-color:#b45309;color:#fff;font-weight:800;box-shadow:0 6px 22px rgba(245,158,11,.5)}
+input[type=text]{font:inherit;padding:8px 10px;border:1.5px solid #b6c4bf;border-radius:10px;width:100%;margin:4px 0 8px}
+.nama{font-weight:700;color:var(--teal2);font-size:20px}
+.bar{height:12px;background:#e7e5df;border-radius:99px;overflow:hidden;margin:8px 0 2px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#2dd4bf);border-radius:99px;transition:width .6s ease}
+.skor{font-size:21px;font-weight:700;background:#fef9c3;border-radius:10px;padding:6px 14px;display:inline-block}
+.jangkar{border-left:5px solid var(--teal);background:#fafafa;border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0}
+.jangkar .jp{font-size:23px;font-weight:700}
+ruby rt{font-size:.52em;color:#446}
+.segel{position:relative;height:168px;border-radius:14px;overflow:hidden;background:#08201d;margin:12px 0}
+.isi-kunci{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.isi-kunci .angka{font-size:66px;font-weight:800;color:#fbbf24;line-height:1.05;text-shadow:0 0 26px rgba(251,191,36,.55)}
+.pintu{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(180deg,#0f766e,#0b4f4a);color:#ccfbf1;display:flex;align-items:center;font-weight:800;font-size:24px;letter-spacing:3px;z-index:2;transition:transform .85s cubic-bezier(.7,0,.3,1)}
+.pintu.kiri{left:0;justify-content:flex-end;padding-right:10px;border-right:3px solid #f59e0b}
+.pintu.kanan{right:0;justify-content:flex-start;padding-left:10px;border-left:3px solid #f59e0b}
+.segel.kabuka .pintu.kiri{transform:translateX(-102%)}
+.segel.kabuka .pintu.kanan{transform:translateX(102%)}
+.tahap{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.tahap.tampil{opacity:1;transform:none}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.pop{animation:pop .45s ease}
+#hitung{position:fixed;inset:0;background:rgba(4,26,23,.94);color:#fff;display:none;align-items:center;justify-content:center;z-index:9;flex-direction:column}
+#hitung .n{font-size:150px;font-weight:800;color:#fbbf24;text-shadow:0 0 44px rgba(251,191,36,.6)}
+#hitung .t{font-size:22px;color:#ccfbf1;letter-spacing:2px}
+.tanda{font-size:26px;font-weight:700}.ok{color:#15803d}.no{color:#b91c1c}
+.kecil{font-size:15px;color:var(--grey)}
+table{border-collapse:collapse;width:100%;font-size:17px} th,td{border:1px solid #b6c4bf;padding:5px 9px;text-align:center} th{background:var(--card)}
+ol,ul{margin:6px 0 6px 22px;padding:0} li{margin:3px 0}
+textarea{width:100%;font:inherit;font-size:15px}
+.senyap{display:block;margin:0 4px 2px auto;width:fit-content;font-size:13px;padding:4px 10px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#fff}
+
+.kode-in{display:block;font-size:22px;letter-spacing:6px;text-align:center;max-width:340px}
+label{display:block;margin:12px 0;font-weight:600}
+label input{font-weight:400}
+.cue-strip{background:#f0fdfa;border:1.5px solid #99f6e4;border-radius:12px;padding:9px 14px;margin:12px 0;font-size:19px}
+.teks-soal{font-size:clamp(20px,2.5vw,27px);line-height:2.05;text-align:left}
+.pil-list{font-size:clamp(18px,2.1vw,23px);line-height:1.75;text-align:left;margin:14px 0 4px;padding-left:1.4em}
+.pil-list li{margin:11px 0}
+.vn-slot{background:#f0fdfa;border:1.5px solid #99f6e4;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:16px}
+.prompt-rekam{background:#fffbeb;border:1.5px dashed #f59e0b;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:18px}
+.jawaban-besar{font-size:44px;font-weight:800;color:var(--teal);text-align:center}
+.kartu-kata{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
+.kartu-kata .kjp{font-size:24px;font-weight:700}
+button.ambil.on{background:var(--teal);color:#fff;font-weight:700}
+</style></head><body>
+<div id="hitung"><div class="n" id="hitung-n">3</div><div class="t">KUNCI JAWABAN DIBUKA DALAM…</div></div>
+<div class="wrap">
+<div class="panggung">
+<button class="senyap" id="tombol-senyap" onclick="gantiSenyap()">🔊 Suara: hidup</button>
+<h1>🔓 BUKA KUNCI JAWABAN</h1>
+<div class="sub">Belajar Bareng Obotz · <span id="judul-set">Sesi #4 · 医療的ケア · Soal 59–63</span></div>
+<div class="lampu"></div>
+</div>
+
+<div class="panel" id="layar-mulai">
+<h2 style="margin-top:2px">Mulai Sesi</h2>
+<label>Nama peserta 1 <input type="text" id="namaA" placeholder="Nama peserta 1"></label>
+<label>Nama peserta 2 <input type="text" id="namaB" placeholder="Nama peserta 2"></label>
+<label>⏱ Timer baca per soal
+  <select id="timer-dur" style="font-size:17px;padding:8px;border-radius:8px">
+    <option value="0">Pareum (manual)</option>
+    <option value="90">90 detik</option>
+    <option value="120" selected>120 detik (standar)</option>
+    <option value="150">150 detik</option>
+  </select>
+</label>
+<button class="utama besar" onclick="mulai()">▶ Mulai — Tampilkan Soal</button>
+<p class="kecil">⏱ Timer jalan di jero panggung (euweuh popup): di fase tampil, pencet tombol ⏱ Timer — soal otomatis pindah pas waktuna béak. Angka waktuna teu némbongan di layar; pencet kenop <b>i</b> di kibor keur ngintip sésa waktu sakeudeung.</p>
+<div class="kecil" style="margin-top:10px"><b>Alur sesi:</b>
+<ol>
+<li>Soal ditampilkan di layar ini satu per satu — <b>satu soal satu layar penuh</b>, dibaca bersama. Peserta menjawab di HP masing-masing (ganti hanya 1×, lalu terkunci). ±7 menit.</li>
+<li>Setelah semua soal tampil: masukkan kode jawaban kedua peserta, lalu pencocokan per soal: BUKA KUNCI JAWABAN → baca jangkar bareng. Alasan disebut <b>hanya bila jawaban berbeda atau ada yang bingung</b>. Target ±4 menit per soal.</li>
+<li>Setelah semua soal: teach-back kosakata — tiap peserta mengambil <b>satu</b> istilah (dari soal yang salah/bingung) dan mengajarkannya kembali. ±5 menit.</li>
+<li>Seluruh sesi target ±40 menit. Rekaman diskusi cukup satu berkas untuk seluruh sesi (opsional).</li>
+</ol></div>
+</div>
+
+<div id="layar-tampil" style="display:none"></div>
+<div id="layar-kode" style="display:none"></div>
+<div id="layar-soal" style="display:none"></div>
+<div id="layar-teachback" style="display:none"></div>
+<div id="layar-ringkasan" style="display:none"></div>
+<div class="kecil" style="text-align:center;margin-top:14px;color:#99f6e4">Belajar Bareng Obotz · kunci tersegel di dalam berkas ini — tidak tampil sebelum dibuka</div>
+</div>
+
+<script>
+// BK-CORE-START
+const BK = (() => {
+  function createSession(data, nameA, nameB){
+    return { title: data.title, names:[nameA||"Peserta 1", nameB||"Peserta 2"], idx:0,
+      qs: data.questions.map(q => ({ no:q.no, kunci:q.kunci, jangkarJP:q.jangkarJP, jangkarID:q.jangkarID, kenapa:q.kenapa, kosakata:q.kosakata||null, tbAmbil:null, tbBeres:false,
+        ans:[null,null], reason:["",""], locked:false, bingung:[false,false], revealed:false, teachback:false, marks:[null,null] })),
+      log: [], keluarCount: [0,0] };
+  }
+  function catat(st, ev){ st.log.push(Object.assign({t:new Date().toISOString()}, ev)); }
+  function setAnswer(st, qi, who, val){ const q=st.qs[qi]; if(q.locked) return false; q.ans[who]=val; return true; }
+  function setReason(st, qi, who, txt){ const q=st.qs[qi]; if(q.locked) return false; q.reason[who]=String(txt||""); return true; }
+  function lock(st, qi){ const q=st.qs[qi]; if(q.ans[0]==null||q.ans[1]==null) return false; q.locked=true; catat(st,{ev:"kunci-jawaban",soal:q.no}); return true; }
+  function pressBingung(st, qi, who){ const q=st.qs[qi]; if(!q.locked || q.revealed || q.bingung[who]) return false; q.bingung[who]=true; catat(st,{ev:"bingung",soal:q.no,who:who}); return true; }
+  function reveal(st, qi){ const q=st.qs[qi]; if(!q.locked||q.revealed) return false; q.revealed=true;
+    q.marks=[q.ans[0]===q.kunci, q.ans[1]===q.kunci]; catat(st,{ev:"buka-kunci",soal:q.no,kunci:q.kunci}); return true; }
+  function terapkanKode(st, who, kodeStr){
+    kodeStr = String(kodeStr||"").trim();
+    const m = kodeStr.match(/^([1-5]+)(?:-(\d+))?$/);
+    if(!m || m[1].length !== st.qs.length) return false;
+    st.qs.forEach((q, i) => { q.ans[who] = parseInt(m[1][i], 10); });
+    st.keluarCount[who] = m[2] ? parseInt(m[2], 10) : 0;
+    catat(st, {ev:"kode-masuk", who:who, keluar:st.keluarCount[who]});
+    return true;
+  }
+  function setAmbil(st, qi, who){ const q = st.qs[qi]; if(!q.revealed) return false; q.tbAmbil = who; if(who !== null && who !== undefined) catat(st, {ev:"ambil-kata", soal:q.no, who:who}); return true; }
+  function setTbBeres(st, qi, val){ const q = st.qs[qi]; if(!q.revealed) return false; q.tbBeres = !!val; if(val) catat(st, {ev:"teach-back-kata", soal:q.no}); return true; }
+  function setTeachback(st, qi, val){ const q=st.qs[qi]; if(!q.revealed) return false; q.teachback=!!val; if(val) catat(st,{ev:"teach-back",soal:q.no}); return true; }
+  function scores(st){ let a=0,b=0; st.qs.forEach(q=>{ if(q.revealed){ if(q.marks[0])a++; if(q.marks[1])b++; } }); return [a,b]; }
+  function publicQuestion(st, qi){ const q=st.qs[qi]; const p={ no:q.no, ans:q.ans.slice(), reason:q.reason.slice(), locked:q.locked, bingung:q.bingung.slice(), revealed:q.revealed, teachback:q.teachback, marks:q.marks.slice(), jangkarJP:q.jangkarJP, jangkarID:q.jangkarID, kosakata:q.kosakata, tbAmbil:q.tbAmbil, tbBeres:q.tbBeres };
+    if(q.revealed) p.kunci=q.kunci; if(q.revealed||q.bingung) p.kenapa=q.kenapa; return p; }
+  function summary(st){ const s=scores(st); return { title:st.title, names:st.names.slice(), skor:s, keluarCount:st.keluarCount.slice(),
+    baris: st.qs.map(q=>({no:q.no, ans:q.ans.slice(), kunci:q.revealed?q.kunci:null, marks:q.marks.slice(), bingung:q.bingung.slice(), teachback:q.teachback, reason:q.reason.slice(), kosakata:q.kosakata, tbAmbil:q.tbAmbil, tbBeres:q.tbBeres})),
+    bingungList: st.qs.filter(q=>q.bingung.some(Boolean)).map(q=>q.no), teachbackCount: st.qs.filter(q=>q.teachback).length, log: st.log.slice() }; }
+  return { createSession, setAnswer, setReason, lock, pressBingung, reveal, setTeachback, terapkanKode, setAmbil, setTbBeres, scores, publicQuestion, summary };
+})();
+// BK-CORE-END
+
+const DATA_SET = { title:"Sesi #4 · 医療的ケア · Soal 59–63",
+questions:[
+{ no:59, cue:"胸骨圧迫（CPR）のやり方", soal:"<ruby>次<rt>つぎ</rt></ruby>の<ruby>記述<rt>きじゅつ</rt></ruby>のうち，<ruby>成人<rt>せいじん</rt></ruby>に<ruby>対<rt>たい</rt></ruby>する<ruby>救急蘇生法<rt>きゅうきゅうそせいほう</rt></ruby>での<ruby>胸骨圧迫<rt>きょうこつあっぱく</rt></ruby>の<ruby>方法<rt>ほうほう</rt></ruby>として，最も<ruby>適切<rt>てきせつ</rt></ruby>なものを1つ<ruby>選<rt>えら</rt></ruby>びなさい。", pilihan:["<ruby>呼吸<rt>こきゅう</rt></ruby>が<ruby>確認<rt>かくにん</rt></ruby>できない<ruby>場合<rt>ばあい</rt></ruby>は，すぐに<ruby>圧迫<rt>あっぱく</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>める。", "<ruby>圧迫<rt>あっぱく</rt></ruby>する<ruby>部位<rt>ぶい</rt></ruby>は，<ruby>胸骨<rt>きょうこつ</rt></ruby>の<ruby>左側<rt>ひだりがわ</rt></ruby>である。", "<ruby>実施者<rt>じっししゃ</rt></ruby>の<ruby>両手<rt>りょうて</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねて，<ruby>指先<rt>ゆびさき</rt></ruby>で<ruby>圧迫<rt>あっぱく</rt></ruby>する。", "<ruby>圧迫<rt>あっぱく</rt></ruby>の<ruby>深<rt>ふか</rt></ruby>さは，<ruby>胸<rt>むね</rt></ruby>が10 cm<ruby>沈<rt>しず</rt></ruby>むようにする。", "1<ruby>分間<rt>ぷんかん</rt></ruby>に60<ruby>回<rt>かい</rt></ruby>を<ruby>目安<rt>めやす</rt></ruby>に<ruby>圧迫<rt>あっぱく</rt></ruby>する。"], kunci:1, jangkarJP:"<ruby>胸骨圧迫<rt>きょうこつあっぱく</rt></ruby>は<ruby>胸<rt>むね</rt></ruby>の<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>を、<ruby>手<rt>て</rt></ruby>のひらの<ruby>付<rt>つ</rt></ruby>け<ruby>根<rt>ね</rt></ruby>で、<ruby>約<rt>やく</rt></ruby>5 cmの<ruby>深<rt>ふか</rt></ruby>さ、100〜120<ruby>回<rt>かい</rt></ruby>/分。<ruby>呼吸<rt>こきゅう</rt></ruby>がなければすぐ<ruby>始<rt>はじ</rt></ruby>める。", jangkarID:"Tekan dada (CPR): tengah dada, pangkal telapak tangan, dalam ±5 cm, laju 100–120/menit. Kalau napas tidak ada, langsung mulai.", kenapa:"Pilihan 1 benar: pedoman resusitasi Jepang (JRC) — bila napas normal tidak terkonfirmasi, segera mulai kompresi, jangan buang waktu. Pilihan 2 salah tempat: titik tekan di TENGAH dada (bagian bawah sternum), bukan sisi kiri. Pilihan 3 salah cara: menekan dengan pangkal telapak tangan, bukan ujung jari — ujung jari tidak cukup kuat dan bisa melukai. Pilihan 4 salah angka: kedalaman yang benar ±5 cm pada orang dewasa; 10 cm terlalu dalam dan berbahaya. Pilihan 5 salah laju: yang benar 100–120 kali/menit; 60 terlalu lambat.", kosakata:{jp:"<ruby>胸骨圧迫<rt>きょうこつあっぱく</rt></ruby>", id:"kompresi dada (CPR) — tekan tengah dada"} },
+{ no:60, cue:"痰を出す仕組み", soal:"<ruby>次<rt>つぎ</rt></ruby>の<ruby>記述<rt>きじゅつ</rt></ruby>のうち，<ruby>痰<rt>たん</rt></ruby>を<ruby>喀出<rt>かくしゅつ</rt></ruby>する<ruby>仕組<rt>しく</rt></ruby>みに<ruby>関<rt>かん</rt></ruby>するものとして，<ruby>正<rt>ただ</rt></ruby>しいものを1つ<ruby>選<rt>えら</rt></ruby>びなさい。", pilihan:["<ruby>呼吸器官<rt>こきゅうきかん</rt></ruby>の<ruby>内部<rt>ないぶ</rt></ruby>は<ruby>乾燥<rt>かんそう</rt></ruby>した<ruby>状態<rt>じょうたい</rt></ruby>になっている。", "<ruby>気管<rt>きかん</rt></ruby>の<ruby>内部<rt>ないぶ</rt></ruby>の<ruby>表面<rt>ひょうめん</rt></ruby>には<ruby>絨毛<rt>じゅうもう</rt></ruby>があり，<ruby>分泌物<rt>ぶんぴつぶつ</rt></ruby>の<ruby>侵入<rt>しんにゅう</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>いでいる。", "<ruby>分泌物<rt>ぶんぴつぶつ</rt></ruby>は，<ruby>咽頭<rt>いんとう</rt></ruby>で<ruby>吸収<rt>きゅうしゅう</rt></ruby>される。", "<ruby>痰<rt>たん</rt></ruby>は，<ruby>咳<rt>せき</rt></ruby>や<ruby>咳払<rt>せきばら</rt></ruby>いによって<ruby>排出<rt>はいしゅつ</rt></ruby>される。", "<ruby>咳<rt>せき</rt></ruby>は，<ruby>下垂体<rt>かすいたい</rt></ruby>にある<ruby>咳中枢<rt>せきちゅうすう</rt></ruby>によっておこる<ruby>反射運動<rt>はんしゃうんどう</rt></ruby>である。"], kunci:4, jangkarJP:"<ruby>痰<rt>たん</rt></ruby>は<ruby>咳<rt>せき</rt></ruby>・<ruby>咳払<rt>せきばら</rt></ruby>いで<ruby>出<rt>だ</rt></ruby>す。<ruby>気管<rt>きかん</rt></ruby>の<ruby>表面<rt>ひょうめん</rt></ruby>は<ruby>繊毛<rt>せんもう</rt></ruby>で、<ruby>粘液<rt>ねんえき</rt></ruby>を<ruby>上<rt>うえ</rt></ruby>へ<ruby>運<rt>はこ</rt></ruby>ぶ。<ruby>咳中枢<rt>せきちゅうすう</rt></ruby>は<ruby>延髄<rt>えんずい</rt></ruby>にある。", jangkarID:"Dahak keluar lewat batuk / berdeham. Permukaan trakea punya silia (繊毛) yang mengangkut lendir ke atas. Pusat batuk ada di medula oblongata (延髄).", kenapa:"Pilihan 4 benar: dahak dikeluarkan dengan batuk atau berdeham (咳払い). Pilihan 1 salah: bagian dalam saluran napas itu LEMBAP (ada mukus), bukan kering — kekeringan justru mengganggu pembersihan. Pilihan 2 salah kata kunci: yang ada di permukaan trakea adalah 繊毛 (silia, bulu getar), bukan 絨毛 (vili — itu milik usus); kerja silia adalah mengangkut mukus ke atas, bukan 'mencegah masuknya sekret'. Pilihan 3 salah: sekret tidak diserap di faring — sekret ditelan ke kerongkongan atau dikeluarkan lewat batuk. Pilihan 5 salah tempat: pusat batuk ada di 延髄 (medula oblongata), bukan 下垂体 (kelenjar pituitari).", kosakata:{jp:"<ruby>喀出<rt>かくしゅつ</rt></ruby>", id:"mengeluarkan dahak lewat batuk"} },
+{ no:61, cue:"口腔内吸引の方法", soal:"<ruby>次<rt>つぎ</rt></ruby>の<ruby>記述<rt>きじゅつ</rt></ruby>のうち，<ruby>介護福祉士<rt>かいごふくしし</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>う<ruby>口腔内<rt>こうくうない</rt></ruby>の<ruby>喀痰吸引<rt>かくたんきゅういん</rt></ruby>の<ruby>方法<rt>ほうほう</rt></ruby>として，最も<ruby>適切<rt>てきせつ</rt></ruby>なものを1つ<ruby>選<rt>えら</rt></ruby>びなさい。", pilihan:["<ruby>吸引圧<rt>きゅういんあつ</rt></ruby>は，<ruby>利用者<rt>りようしゃ</rt></ruby>の<ruby>体調<rt>たいちょう</rt></ruby>によって<ruby>介護福祉士<rt>かいごふくしし</rt></ruby>が<ruby>決<rt>き</rt></ruby>める。", "<ruby>吸引圧<rt>きゅういんあつ</rt></ruby>をかけた<ruby>状態<rt>じょうたい</rt></ruby>で，<ruby>吸引<rt>きゅういん</rt></ruby>チューブを<ruby>挿入<rt>そうにゅう</rt></ruby>する。", "<ruby>口蓋垂<rt>こうがいすい</rt></ruby>まで<ruby>吸引<rt>きゅういん</rt></ruby>チューブを<ruby>挿入<rt>そうにゅう</rt></ruby>する。", "<ruby>吸引<rt>きゅういん</rt></ruby>チューブを<ruby>回転<rt>かいてん</rt></ruby>させながら<ruby>痰<rt>たん</rt></ruby>を<ruby>吸引<rt>きゅういん</rt></ruby>する。", "<ruby>吸引後<rt>きゅういんご</rt></ruby>は<ruby>洗浄水<rt>せんじょうすい</rt></ruby>を<ruby>吸引<rt>きゅういん</rt></ruby>し，<ruby>清浄綿<rt>せいじょうめん</rt></ruby>でチューブを<ruby>拭<rt>ふ</rt></ruby>く。"], kunci:4, jangkarJP:"<ruby>口腔内吸引<rt>こうくうないきゅういん</rt></ruby>は、<ruby>医師<rt>いし</rt></ruby>の<ruby>指示<rt>しじ</rt></ruby>の<ruby>圧<rt>あつ</rt></ruby>で、<ruby>吸引<rt>きゅういん</rt></ruby>せずに<ruby>挿入<rt>そうにゅう</rt></ruby>し、<ruby>回転<rt>かいてん</rt></ruby>させながら<ruby>引<rt>ひ</rt></ruby>く。<ruby>口蓋垂<rt>こうがいすい</rt></ruby>の<ruby>手前<rt>てまえ</rt></ruby>で<ruby>止<rt>と</rt></ruby>める。", jangkarID:"Suction mulut: tekanan ditentukan dokter (bukan kita), masukkan tube TANPA hisapan, putar sambil menarik, berhenti sebelum uvula.", kenapa:"Pilihan 4 benar: memutar tube sambil menghisap membuat ujung tube menyentuh dahak dari berbagai arah dan mencegah tube menempel di mukosa. Pilihan 1 salah: tekanan hisap ditentukan oleh instruksi dokter — bukan diputuskan sendiri oleh kaigo fukushishi per kondisi penghuni. Pilihan 2 salah: tube dimasukkan TANPA hisapan; hisapan baru dinyalakan saat menarik tube keluar — kalau hisapan menyala saat masuk, tube bisa menempel dan melukai mukosa. Pilihan 3 salah: jangan sampai ke 口蓋垂 (uvula) — menyentuhnya memicu refleks muntah; berhenti sebelum itu. Pilihan 5 bukan yang diminta soal: membersihkan tube setelah menarik dahak bukan dengan menarik air cuci ke dalam tube — bagian luar tube yang dilap; jawaban yang dinilai benar adalah memutar tube saat menarik (pilihan 4).", kosakata:{jp:"<ruby>喀痰吸引<rt>かくたんきゅういん</rt></ruby>", id:"sedot dahak (suction) — di mulut, di bawah instruksi dokter"} },
+{ no:62, cue:"消化器症状の説明", soal:"<ruby>次<rt>つぎ</rt></ruby>の<ruby>記述<rt>きじゅつ</rt></ruby>のうち，<ruby>消化器症状<rt>しょうかきしょうじょう</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>として，<ruby>正<rt>ただ</rt></ruby>しいものを1つ<ruby>選<rt>えら</rt></ruby>びなさい。", pilihan:["<ruby>腹部膨満感<rt>ふくぶぼうまんかん</rt></ruby>は，<ruby>腹部<rt>ふくぶ</rt></ruby>が<ruby>張<rt>は</rt></ruby>る<ruby>感覚<rt>かんかく</rt></ruby>のことである。", "しゃっくり（<ruby>吃逆<rt>きつぎゃく</rt></ruby>）は，<ruby>胸膜<rt>きょうまく</rt></ruby>の<ruby>刺激<rt>しげき</rt></ruby>で<ruby>起<rt>お</rt></ruby>こる<ruby>現象<rt>げんしょう</rt></ruby>である。", "<ruby>胸<rt>むね</rt></ruby>やけは，<ruby>飲食物<rt>いんしょくぶつ</rt></ruby>による<ruby>食道<rt>しょくどう</rt></ruby>の<ruby>熱傷<rt>ねっしょう</rt></ruby>のことである。", "げっぷ（<ruby>噯気<rt>あいき</rt></ruby>）は，<ruby>咽頭<rt>いんとう</rt></ruby>にたまった<ruby>空気<rt>くうき</rt></ruby>が<ruby>排出<rt>はいしゅつ</rt></ruby>されることである。", "<ruby>嘔気<rt>おうき</rt></ruby>は，<ruby>胃<rt>い</rt></ruby>や<ruby>腸<rt>ちょう</rt></ruby>の<ruby>内容物<rt>ないようぶつ</rt></ruby>が，<ruby>食道<rt>しょくどう</rt></ruby>を<ruby>逆流<rt>ぎゃくりゅう</rt></ruby>して<ruby>口外<rt>こうがい</rt></ruby>に<ruby>吐<rt>は</rt></ruby>き<ruby>出<rt>だ</rt></ruby>されることである。"], kunci:1, jangkarJP:"<ruby>腹部膨満感<rt>ふくぶぼうまんかん</rt></ruby>＝お<ruby>腹<rt>はら</rt></ruby>が<ruby>張<rt>は</rt></ruby>る<ruby>感<rt>かん</rt></ruby>じ。しゃっくりは<ruby>横隔膜<rt>おうかくまく</rt></ruby>の<ruby>刺激<rt>しげき</rt></ruby>。<ruby>胸<rt>むね</rt></ruby>やけは<ruby>胃酸<rt>いさん</rt></ruby>の<ruby>逆流<rt>ぎゃくりゅう</rt></ruby>。げっぷは<ruby>胃<rt>い</rt></ruby>の<ruby>空気<rt>くうき</rt></ruby>。<ruby>嘔気<rt>おうき</rt></ruby>は<ruby>吐<rt>は</rt></ruby>く<ruby>前<rt>まえ</rt></ruby>のムカムカ<ruby>感<rt>かん</rt></ruby>。", jangkarID:"Perut kembung = perut terasa tegang/mengembang. Cegukan = rangsangan diafragma. Heartburn = asam lambung naik. Sendawa = udara dari lambung. Mual = rasa mau muntah, bukan muntahnya.", kenapa:"Pilihan 1 benar — 腹部膨満感 memang definisinya: perut terasa kembung/mengembang. Pilihan 2 salah organ: しゃっくり dipicu rangsangan 横隔膜 (diafragma), bukan 胸膜 (pleura). Pilihan 3 salah mekanisme: 胸やけ adalah rasa terbakar karena asam lambung naik ke esofagus (refluks), bukan luka bakar dari makanan/minuman panas. Pilihan 4 salah tempat: げっぷ adalah udara dari 胃 (lambung) yang keluar, bukan udara yang terkumpul di 咽頭 (faring). Pilihan 5 salah istilah: 嘔気 adalah rasa mual (sensasi mau muntah); yang isinya keluar lewat mulut itu 嘔吐 (muntah) — jangan tukar keduanya.", kosakata:{jp:"<ruby>腹部膨満感<rt>ふくぶぼうまんかん</rt></ruby>", id:"rasa perut kembung / mengembang"} },
+{ no:63, cue:"経鼻チューブを抜いてほしい", soal:"Ａさん（80<ruby>歳<rt>さい</rt></ruby>，<ruby>女性<rt>じょせい</rt></ruby>）は，<ruby>脳梗塞<rt>のうこうそく</rt></ruby>（cerebral infarction）の<ruby>後遺症<rt>こういしょう</rt></ruby>で<ruby>左片麻痺<rt>ひだりかたまひ</rt></ruby>があり，<ruby>介護老人保健施設<rt>かいごろうじんほけんしせつ</rt></ruby>に<ruby>入所<rt>にゅうしょ</rt></ruby>して<ruby>在宅復帰<rt>ざいたくふっき</rt></ruby>に<ruby>向<rt>む</rt></ruby>けた<ruby>訓練<rt>くんれん</rt></ruby>をしている。<ruby>嚥下障害<rt>えんげしょうがい</rt></ruby>もあるため，<ruby>経鼻経管栄養<rt>けいびけいかんえいよう</rt></ruby>による<ruby>栄養摂取<rt>えいようせっしゅ</rt></ruby>をしているが，<ruby>経口摂取<rt>けいこうせっしゅ</rt></ruby>できないことでイライラしてチューブを<ruby>抜去<rt>ばっきょ</rt></ruby>したことがある。<ruby>医師<rt>いし</rt></ruby>からは<ruby>一時的<rt>いちじてき</rt></ruby>な<ruby>治療<rt>ちりょう</rt></ruby>であると<ruby>説明<rt>せつめい</rt></ruby>を<ruby>受<rt>う</rt></ruby>けて<ruby>同意<rt>どうい</rt></ruby>していた。<ruby>経管栄養中<rt>けいかんえいようちゅう</rt></ruby>に<ruby>介護福祉士<rt>かいごふくしし</rt></ruby>が<ruby>訪室<rt>ほうしつ</rt></ruby>すると，チューブを<ruby>触<rt>さわ</rt></ruby>りながら，「<ruby>自分<rt>じぶん</rt></ruby>の<ruby>口<rt>くち</rt></ruby>から<ruby>食<rt>た</rt></ruby>べたいから，このチューブを<ruby>抜<rt>ぬ</rt></ruby>いてほしい。<ruby>見<rt>み</rt></ruby>た<ruby>目<rt>め</rt></ruby>も<ruby>良<rt>よ</rt></ruby>くない」と<ruby>訴<rt>うった</rt></ruby>えがあった。<ruby>看護師<rt>かんごし</rt></ruby>に<ruby>連絡<rt>れんらく</rt></ruby>し，チューブが<ruby>抜<rt>ぬ</rt></ruby>けていないことを<ruby>確認<rt>かくにん</rt></ruby>してもらった。このときのＡさんへの<ruby>介護福祉士<rt>かいごふくしし</rt></ruby>の<ruby>対応<rt>たいおう</rt></ruby>として，最も<ruby>適切<rt>てきせつ</rt></ruby>なものを1つ<ruby>選<rt>えら</rt></ruby>びなさい。", pilihan:["チューブを<ruby>抜<rt>ぬ</rt></ruby>かないようにＡさんの<ruby>右手<rt>みぎて</rt></ruby>を<ruby>固定<rt>こてい</rt></ruby>する。", "<ruby>経管栄養<rt>けいかんえいよう</rt></ruby>が<ruby>早<rt>はや</rt></ruby>く<ruby>終<rt>お</rt></ruby>わるように<ruby>滴下速度<rt>てきかそくど</rt></ruby>を<ruby>調節<rt>ちょうせつ</rt></ruby>する。", "<ruby>医師<rt>いし</rt></ruby>や<ruby>看護師<rt>かんごし</rt></ruby>にＡさんの<ruby>思<rt>おも</rt></ruby>いを<ruby>伝<rt>つた</rt></ruby>える。", "Ａさんに<ruby>胃<rt>い</rt></ruby>ろうの<ruby>造設<rt>ぞうせつ</rt></ruby>を<ruby>提案<rt>ていあん</rt></ruby>する。", "Ａさんに<ruby>経口摂取<rt>けいこうせっしゅ</rt></ruby>を<ruby>提案<rt>ていあん</rt></ruby>する。"], kunci:3, jangkarJP:"<ruby>利用者<rt>りようしゃ</rt></ruby>の「<ruby>食<rt>た</rt></ruby>べたい」という<ruby>思<rt>おも</rt></ruby>いは、<ruby>医師<rt>いし</rt></ruby>・<ruby>看護師<rt>かんごし</rt></ruby>へ<ruby>伝<rt>つた</rt></ruby>える（<ruby>報連相<rt>ほうれんそう</rt></ruby>）。<ruby>固定<rt>こてい</rt></ruby>や<ruby>速度調整<rt>そくどちょうせい</rt></ruby>、<ruby>治療<rt>ちりょう</rt></ruby>の<ruby>提案<rt>ていあん</rt></ruby>は<ruby>介護福祉士<rt>かいごふくしし</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>ではない。", jangkarID:"Keinginan penghuni ('mau makan dari mulut sendiri') diteruskan ke dokter/perawat — itu jalur 報連相. Menahan tangan, mengatur kecepatan infus, atau mengusulkan tindakan medis bukan tugas kaigo fukushishi.", kenapa:"Pilihan 3 benar: Aさん menyampaikan keinginannya sendiri; tugas kaigo fukushishi adalah meneruskan perasaan itu ke dokter dan perawat (tim medis yang memutuskan soal tube) — inilah 報連相 yang benar. Pilihan 1 salah: menahan/mengikat tangan kanannya melanggar martabat dan otonomi penghuni — bukan cara menjaga tube. Pilihan 2 salah: mengatur kecepatan tetes adalah tindakan medis; kaigo fukushishi tidak boleh mengubahnya sendiri, dan itu pun tidak menjawab keinginan Aさん. Pilihan 4 salah: mengusulkan pembuatan 胃ろう (gastrostomi) adalah keputusan medis — bukan hal yang diusulkan kaigo fukushishi kepada penghuni. Pilihan 5 salah: mengusulkan makan lewat mulut padahal Aさん punya 嚥下障害 berbahaya (risiko aspirasi) — dan keputusan itu pun milik tim medis, bukan kita.", kosakata:{jp:"<ruby>経鼻経管栄養<rt>けいびけいかんえいよう</rt></ruby>", id:"nutrisi lewat selang hidung (NG tube)"} }
+]};
+
+const SHEET_URL = ""; // tautan Apps Script "Lembar Catat Sesi" — diisi bila sudah dibuat; kosong = catat lokal saja
+let ST = null, MODE_KODE = false;
+let VNSESI = null; // {name, url} rekaman diskusi sakabéh sesi (berkasna tetep di laptop)
+
+/* --- suara kuis (WebAudio, tanpa berkas) --- */
+let AC = null, SENYAP = false;
+function siapAudio(){ try{ AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if(AC && AC.state === 'suspended') AC.resume(); }catch(e){} }
+function nada(f, dur, tipe, vol, tunda){
+  if(SENYAP) return;
+  try{
+    siapAudio(); if(!AC) return;
+    const t0 = AC.currentTime + (tunda || 0);
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = tipe || 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(vol || 0.12, t0);
+    g.gain.exponentialRampToValueAtTime(0.001, t0 + (dur || 0.12));
+    o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0 + (dur || 0.12) + 0.02);
+  }catch(e){}
+}
+const sTick  = () => nada(520, 0.09, 'square', 0.05);
+const sFinal = () => nada(880, 0.18, 'square', 0.07);
+const sMenang= () => { nada(523,0.14,'triangle',0.14,0); nada(659,0.14,'triangle',0.14,0.1); nada(784,0.26,'triangle',0.16,0.2); };
+const sSedang= () => { nada(440,0.14,'triangle',0.12,0); nada(587,0.22,'triangle',0.12,0.12); };
+const sKalah = () => nada(185, 0.35, 'sawtooth', 0.05);
+function gantiSenyap(){ SENYAP = !SENYAP; el('tombol-senyap').textContent = SENYAP ? '🔇 Suara: mati' : '🔊 Suara: hidup'; if(!SENYAP){ siapAudio(); setTimeout(()=>nada(880, 0.15, 'triangle', 0.14), 60); } }
+
+function el(id){ return document.getElementById(id); }
+let TAMPIL_IDX = 0;
+function mulai(){
+  ST = BK.createSession(DATA_SET, el('namaA').value, el('namaB').value);
+  TIMER.dur = parseInt((el('timer-dur') || {}).value || '120', 10);
+  MODE_KODE = false; TAMPIL_IDX = 0;
+  el('layar-mulai').style.display = 'none';
+  siapAudio();
+  gambarTampil();
+}
+function gambarTampil(){
+  ['layar-soal','layar-ringkasan','layar-teachback','layar-kode'].forEach(id => el(id).style.display = 'none');
+  const box = el('layar-tampil'); box.style.display = 'block';
+  sfxSiap();
+  const q = DATA_SET.questions[TAMPIL_IDX], total = DATA_SET.questions.length;
+  let h = `<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <h2 style="margin:0">Soal ${TAMPIL_IDX+1} dari ${total} · 問題${q.no}</h2>
+    <span class="kecil">Baca bersama — jawab di HP masing-masing 📱</span></div>
+    <div class="bar"><i style="width:${Math.round(TAMPIL_IDX/total*100)}%"></i></div>
+    <div class="teks-soal" style="margin-top:14px">${q.soal}</div>
+    <ol class="pil-list">`;
+  q.pilihan.forEach(pl => { h += `<li>${pl}</li>`; });
+  h += `</ol><div style="display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap">
+    <span><button id="btn-timer" onclick="toggleTimer()">⏱ Timer: Pareum</button></span>
+    <span>${TAMPIL_IDX > 0 ? `<button onclick="tampilGeser(-1)">← Soal Sebelumnya</button>` : ''}</span>
+    <span>${TAMPIL_IDX < total-1 ? `<button class="utama besar" onclick="tampilGeser(1)">Soal Berikutnya →</button>` : `<button class="utama besar" onclick="gambarKode()">Semua Soal Sudah Tampil — Masukkan Kode →</button>`}</span></div></div>`;
+  box.innerHTML = h; window.scrollTo({top:0, behavior:'smooth'});
+  if(TIMER.jalan) TIMER.sisa = TIMER.dur;
+  timerLabel();
+}
+const TIMER = { dur: 120, sisa: 0, jalan: false, iv: null };
+function timerLabel(){ const b = el('btn-timer'); if(b) b.textContent = TIMER.jalan ? '⏱ Timer: Jalan' : '⏱ Timer: Pareum'; }
+function timerStop(){ if(TIMER.iv) clearInterval(TIMER.iv); TIMER.iv = null; TIMER.jalan = false; timerLabel(); }
+function toggleTimer(){
+  if(TIMER.jalan){ timerStop(); return; }
+  if(!TIMER.dur){ alert('Timer pareum — pilih durasina di layar mulai.'); return; }
+  TIMER.jalan = true; TIMER.sisa = TIMER.dur;
+  TIMER.iv = setInterval(tickTimer, 1000);
+  timerLabel(); nada(880, 0.06, 'triangle', 0.06);
+}
+function tickTimer(){
+  if(el('layar-tampil').style.display === 'none'){ timerStop(); return; }
+  TIMER.sisa--;
+  if(TIMER.sisa <= 0){
+    if(TAMPIL_IDX < DATA_SET.questions.length - 1) tampilGeser(1); else { timerStop(); gambarKode(); }
+  }
+}
+document.addEventListener('keydown', (e) => {
+  if((e.key === 'i' || e.key === 'I') && TIMER.jalan){
+    const b = el('btn-timer'); if(!b) return;
+    b.textContent = '⏱ Sésa: ' + TIMER.sisa + ' dtk';
+    setTimeout(timerLabel, 2000);
+  }
+});
+function tampilGeser(d){ TAMPIL_IDX += d; gambarTampil(); }
+function gambarKode(){
+  timerStop();
+  el('layar-tampil').style.display = 'none';
+  const box = el('layar-kode'); box.style.display = 'block';
+  box.innerHTML = `<div class="panel"><h2 style="margin-top:2px">Masukkan Kode Jawaban</h2>
+  <div class="kecil">Kode dari HP masing-masing peserta (bisa berakhiran -N: catatan keluar lembar jawab).</div>
+  <label>Kode ${ST.names[0]} <input type="text" id="kodeA" class="kode-in" inputmode="numeric" maxlength="7" placeholder="5 angka"></label>
+  <label>Kode ${ST.names[1]} <input type="text" id="kodeB" class="kode-in" inputmode="numeric" maxlength="7" placeholder="5 angka"></label>
+  <button class="utama besar" onclick="terapkanKodeUI()">🔓 Mulai Pencocokan</button>
+  <div style="margin-top:12px"><button onclick="modeManual()">Tanpa kode — jawab langsung di layar ini</button></div></div>`;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function terapkanKodeUI(){
+  const ka = el('kodeA').value.trim(), kb = el('kodeB').value.trim();
+  if(BK.terapkanKode(ST, 0, ka) && BK.terapkanKode(ST, 1, kb)){ MODE_KODE = true; el('layar-kode').style.display = 'none'; sfxKodeCocok(); gambarSoal(); }
+  else alert('Kode tidak sah — harus 5 angka, masing-masing 1–5 (sufiks -N boleh). Periksa lagi kode dari HP.');
+}
+function modeManual(){ MODE_KODE = false; el('layar-kode').style.display = 'none'; gambarSoal(); }
+function gambarSoal(){
+  const box = el('layar-soal'); box.style.display = 'block'; el('layar-ringkasan').style.display = 'none'; el('layar-teachback').style.display = 'none';
+  const qi = ST.idx;
+  if(MODE_KODE && !ST.qs[qi].locked && !ST.qs[qi].revealed) BK.lock(ST, qi);
+  const q = BK.publicQuestion(ST, qi), s = BK.scores(ST);
+  let h = `<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <h2 style="margin:0">Soal ${qi+1} dari ${ST.qs.length} · 問題${q.no}</h2>
+    <span class="skor" id="papan-skor">${ST.names[0]} ${s[0]} · ${ST.names[1]} ${s[1]}</span></div>
+    <div class="bar"><i style="width:${Math.round(qi/ST.qs.length*100)}%"></i></div>`;
+  const dq = DATA_SET.questions[qi];
+  h += `<div class="cue-strip">📌 <b>問題${q.no}</b> · ${dq.cue} <button style="margin-left:10px" onclick="var e=el('soal-penuh'); e.style.display = e.style.display==='none' ? 'block' : 'none';">👀 Lihat Soal</button></div>
+  <div id="soal-penuh" style="display:none" class="panel"><div class="teks-soal">${dq.soal}</div><ol class="pil-list">`;
+  dq.pilihan.forEach(pl => { h += `<li>${pl}</li>`; });
+  h += `</ol></div>`;
+  if(!q.revealed){
+    if(MODE_KODE){
+      h += `<div style="display:flex;gap:14px;justify-content:center;margin-top:10px;flex-wrap:wrap">`;
+      for(let w = 0; w < 2; w++) h += `<div style="text-align:center"><div class="nama">${ST.names[w]}</div><div class="jawaban-besar">${q.ans[w]}</div></div>`;
+      h += `</div><div class="prompt-rekam">🎙 <b>Bila jawaban berbeda atau ada yang bingung:</b> sebutkan alasan masing-masing, satu kalimat. Bila sama — langsung buka kunci saja.</div>`;
+    } else {
+      for(let w = 0; w < 2; w++){
+        h += `<div style="margin-top:14px"><span class="nama">${ST.names[w]}</span><br>`;
+        for(let v = 1; v <= 5; v++) h += `<button class="pilih ${q.ans[w]===v?'on':''}" ${q.locked?'disabled':''} onclick="pilih(${w},${v})">${v}</button>`;
+        h += `</div>`;
+      }
+      if(!q.locked) h += `<div style="margin-top:10px"><button class="utama besar" onclick="kunciJawaban()">🔒 KUNCI JAWABAN</button>
+        <div class="kecil">Setelah dikunci, jawaban tidak bisa diubah.</div></div>`;
+      else h += `<div class="prompt-rekam">🎙 <b>Bila jawaban berbeda atau ada yang bingung:</b> sebutkan alasan masing-masing, satu kalimat.</div>`;
+    }
+    if(q.locked) h += `<div class="segel" style="height:104px"><div class="pintu kiri">TER</div><div class="pintu kanan">SEGEL</div></div>
+      <div style="margin-top:6px;text-align:center">
+      ${ST.names.map((nm, w) => `<button onclick="bingung(${w})" ${q.bingung[w] ? "disabled" : ""}>😕 BINGUNG — ${nm}${q.bingung[w] ? " ✓" : ""}</button>`).join(" ")}
+      <button class="buka besar" onclick="hitungMundur()">🔓 BUKA KUNCI JAWABAN</button></div>`;
+    if(q.bingung.some(Boolean)) h += `<div class="panel" style="background:#fffbeb;margin:10px 0 0"><b>Penjelasan mendalam:</b><br>${q.kenapa}</div>`;
+  } else {
+    h += `<div class="segel" id="segel"><div class="isi-kunci"><div class="kecil" style="color:#ccfbf1;letter-spacing:2px">JAWABAN BENAR</div><div class="angka">${q.kunci}</div></div><div class="pintu kiri">TER</div><div class="pintu kanan">SEGEL</div></div>
+    <div class="tahap" id="tanda" style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap">`;
+    for(let w = 0; w < 2; w++) h += `<span class="tanda ${q.marks[w]?'ok':'no'}">${ST.names[w]}: ${q.ans[w]} ${q.marks[w]?'✓':'×'}</span>`;
+    h += `</div>
+    <div class="tahap" id="jangkar"><div class="jangkar"><div class="jp">${q.jangkarJP}</div><div>${q.jangkarID}</div></div>
+    <button onclick="el('knp').style.display='block'">Kenapa?</button>
+    <div id="knp" style="display:none" class="panel">${q.kenapa}</div>
+    <div style="margin-top:12px">${qi < ST.qs.length-1 ? `<button class="utama besar" onclick="lanjut()">Soal Berikutnya →</button>` : `<button class="utama besar" onclick="faseTeachback()">Fase Teach-back Kosakata →</button>`}</div></div>`;
+  }
+  h += `</div>`; box.innerHTML = h;
+}
+function pasangVNSESI(inp){
+  const f = inp.files && inp.files[0]; if(!f) return;
+  let url = ''; try{ url = URL.createObjectURL(f); }catch(e){}
+  VNSESI = { name: f.name, url: url };
+  nada(700, 0.06, 'sine', 0.06); ringkasan();
+}
+function pilih(w, v){ if(BK.setAnswer(ST, ST.idx, w, v)) nada(700, 0.05, 'sine', 0.05); gambarSoal(); }
+function kunciJawaban(){ if(!BK.lock(ST, ST.idx)){ alert('Kedua peserta harus memilih jawaban dulu.'); return; } nada(330, 0.12, 'square', 0.07); gambarSoal(); }
+function bingung(w){ if(BK.pressBingung(ST, ST.idx, w)) nada(494, 0.12, 'sine', 0.08); gambarSoal(); }
+function hitungMundur(){
+  const ov = el('hitung'), nn = el('hitung-n'); ov.style.display = 'flex';
+  let n = 3; nn.textContent = n; nn.classList.remove('pop'); void nn.offsetWidth; nn.classList.add('pop'); sTick();
+  const iv = setInterval(()=>{
+    n--;
+    if(n <= 0){ clearInterval(iv); sFinal(); ov.style.display = 'none'; BK.reveal(ST, ST.idx); gambarSoal(); animasiBuka(); }
+    else { nn.textContent = n; nn.classList.remove('pop'); void nn.offsetWidth; nn.classList.add('pop'); sTick(); }
+  }, 850);
+}
+function animasiBuka(){
+  const q = BK.publicQuestion(ST, ST.idx);
+  sfxGembok();
+  setTimeout(()=>{ const sg = el('segel'); if(sg) sg.classList.add('kabuka'); }, 350);
+  setTimeout(()=>{
+    const t = el('tanda'); if(t){ t.classList.add('tampil'); t.classList.add('pop'); }
+    const skor = el('papan-skor'); if(skor) skor.classList.add('pop');
+    if(q.marks[0] && q.marks[1]) sfxBenarDua(); else if(q.marks[0] || q.marks[1]) sfxBenarSatu(); else sfxSalahLembut();
+  }, 1250);
+  setTimeout(()=>{ const j = el('jangkar'); if(j) j.classList.add('tampil'); }, 1750);
+}
+function lanjut(){ ST.idx++; nada(660, 0.08, 'triangle', 0.08); gambarSoal(); window.scrollTo({top:0, behavior:'smooth'}); }
+function faseTeachback(){
+  el('layar-soal').style.display = 'none';
+  const box = el('layar-teachback'); box.style.display = 'block';
+  sfxTeachback();
+  let h = `<div class="panel"><h2 style="margin-top:2px">🎓 Teach-back Kosakata</h2>
+  <div class="kecil">Tiap peserta mengambil <b>satu</b> istilah saja — utamakan dari soal yang ia jawab salah atau membuatnya bingung — lalu mengajarkannya kembali dengan kata sendiri (1 menit). Yang mendengar hanya bertanya "kenapa?". Ketuk nama untuk mengambil; centang bila sudah.</div>`;
+  ST.qs.forEach((q, qi) => {
+    const p = BK.publicQuestion(ST, qi);
+    if(!p.kosakata) return;
+    h += `<div class="kartu-kata"><div class="kjp">${p.kosakata.jp}</div><div>${p.kosakata.id} <span class="kecil">(dari soal ${p.no})</span></div>
+    <div style="margin-top:8px">`;
+    for(let w = 0; w < 2; w++) h += `<button class="ambil ${p.tbAmbil===w?'on':''}" onclick="ambil(${qi},${w})">${ST.names[w]}</button>`;
+    h += `<label style="font-size:17px;margin-left:10px"><input type="checkbox" ${p.tbBeres?'checked':''} onchange="tbBeres(${qi},this.checked)"> Sudah di-teach-back</label></div></div>`;
+  });
+  h += `<div style="margin-top:12px"><button class="utama besar" onclick="ringkasan()">Lihat Ringkasan Sesi 🏁</button></div></div>`;
+  box.innerHTML = h; window.scrollTo({top:0, behavior:'smooth'});
+}
+function ambil(qi, w){ const p = BK.publicQuestion(ST, qi); BK.setAmbil(ST, qi, p.tbAmbil === w ? null : w); nada(700, 0.05, 'sine', 0.05); faseTeachback(); }
+function tbBeres(qi, v){ BK.setTbBeres(ST, qi, v); }
+function ringkasan(){
+  const r = BK.summary(ST); el('layar-soal').style.display = 'none'; el('layar-teachback').style.display = 'none';
+  const box = el('layar-ringkasan'); box.style.display = 'block';
+  let h = `<div class="panel"><h2 style="margin-top:2px">🏁 Ringkasan Sesi</h2><div class="skor">${r.names[0]} ${r.skor[0]}/${r.baris.length} · ${r.names[1]} ${r.skor[1]}/${r.baris.length}</div>
+  <table style="margin-top:12px"><tr><th>Soal</th><th>${r.names[0]}</th><th>${r.names[1]}</th><th>Kunci</th><th>Bingung</th></tr>`;
+  r.baris.forEach(b => { h += `<tr><td>${b.no}</td><td>${b.ans[0]} ${b.marks[0]?'✓':'×'}</td><td>${b.ans[1]} ${b.marks[1]?'✓':'×'}</td><td><b>${b.kunci}</b></td><td>${b.bingung.some(Boolean) ? b.bingung.map((x, w) => x ? r.names[w] : null).filter(Boolean).join(', ') : '—'}</td></tr>`; });
+  h += `</table><div style="margin-top:10px">Soal yang membuat bingung: ${r.bingungList.length ? r.bingungList.join(', ') : 'tidak ada'}${(r.keluarCount && (r.keluarCount[0] || r.keluarCount[1])) ? `<br>Catatan kejujuran (otomatis dari HP): ${r.names[0]} keluar lembar jawab ${r.keluarCount[0]}× · ${r.names[1]} keluar lembar jawab ${r.keluarCount[1]}×` : ''}</div>
+  <h2>Teach-back Kosakata</h2>`;
+  r.baris.forEach(b => { if(b.kosakata) h += `<div>• ${b.kosakata.id} — diambil: <b>${b.tbAmbil === null || b.tbAmbil === undefined ? '—' : r.names[b.tbAmbil]}</b> · teach-back: ${b.tbBeres ? '✓' : '—'}</div>`; });
+  h += `<div class="vn-slot">🎙 <b>Rekaman diskusi sesi ini</b> (satu berkas untuk seluruh sesi, bila ada): ${VNSESI ? `<b>${VNSESI.name}</b><br><audio controls src="${VNSESI.url}" style="width:100%;margin-top:6px"></audio>` : `<span class="kecil">belum dipasang.</span>`}<br><input type="file" accept="audio/*" onchange="pasangVNSESI(this)" style="margin-top:6px"></div><div style="margin-top:12px"><button class="utama" onclick="salin()">📋 Salin Ringkasan</button>
+  <button onclick="unduh()">⬇ Unduh Catatan (JSON)</button> <span id="status-kirim" class="kecil"></span></div>
+  <textarea id="teks-ringkasan" rows="8" style="margin-top:10px"></textarea></div>`;
+  box.innerHTML = h;
+  let t = `Ringkasan ${r.title}\n${r.names[0]} ${r.skor[0]}/${r.baris.length} · ${r.names[1]} ${r.skor[1]}/${r.baris.length}\n`;
+  r.baris.forEach(b => { t += `Soal ${b.no}: ${r.names[0]}=${b.ans[0]}${b.marks[0]?'✓':'×'}, ${r.names[1]}=${b.ans[1]}${b.marks[1]?'✓':'×'}, kunci=${b.kunci}${b.bingung.some(Boolean) ? ' · BINGUNG: ' + b.bingung.map((x, w) => x ? r.names[w] : null).filter(Boolean).join(', ') : ''}\n`; });
+  t += `Teach-back kosakata:\n`;
+  r.baris.forEach(b => { if(b.kosakata) t += `- ${b.kosakata.id}: ${b.tbAmbil === null || b.tbAmbil === undefined ? 'tidak diambil' : r.names[b.tbAmbil]}${b.tbBeres ? ' (sudah teach-back)' : ''}\n`; });
+  el('teks-ringkasan').value = t;
+  if(SHEET_URL){ fetch(SHEET_URL, {method:'POST', mode:'no-cors', body: JSON.stringify(r)}).then(()=>{ el('status-kirim').textContent = 'Terkirim ke Sheet.'; }).catch(()=>{ el('status-kirim').textContent = 'Kirim ke Sheet gagal — pakai tombol Salin/Unduh.'; }); }
+  else el('status-kirim').textContent = 'Catatan lokal (Sheet otomatis belum dihubungkan).';
+  sfxPenutup();
+}
+function salin(){ const t = el('teks-ringkasan'); t.select(); document.execCommand('copy'); if(navigator.clipboard) navigator.clipboard.writeText(t.value); alert('Ringkasan tersalin.'); }
+function unduh(){ const r = BK.summary(ST); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(r, null, 2)], {type:'application/json'})); a.download = 'catatan-sesi-belajar-bareng.json'; a.click(); }
+</script>
+<script>
+/* --- SFX game (WebAudio tersintesis, tanpa berkas eksternal) - ditambahkan 27 Nov 2026 --- */
+document.addEventListener('pointerdown', function(){ try{ siapAudio(); }catch(e){} }, { once:true });
+function sfxSiap(){ nada(659,0.09,'triangle',0.11,0); nada(988,0.14,'triangle',0.11,0.08); }
+function sfxKodeCocok(){ nada(523,0.11,'triangle',0.12,0); nada(659,0.11,'triangle',0.12,0.09); nada(784,0.11,'triangle',0.12,0.18); nada(1047,0.24,'sine',0.13,0.27); nada(1319,0.18,'sine',0.06,0.27); }
+function sfxGembok(){ nada(147,0.09,'square',0.10,0); nada(98,0.13,'square',0.10,0.07); nada(1568,0.05,'sine',0.05,0.16); nada(2093,0.06,'sine',0.05,0.22); nada(523,0.13,'triangle',0.13,0.30); nada(659,0.13,'triangle',0.13,0.42); nada(784,0.13,'triangle',0.13,0.54); nada(1047,0.32,'triangle',0.15,0.66); }
+function sfxBenarDua(){ nada(1047,0.10,'sine',0.13,0); nada(1319,0.16,'sine',0.11,0.02); nada(784,0.12,'triangle',0.13,0.10); nada(988,0.12,'triangle',0.13,0.20); nada(1175,0.28,'triangle',0.14,0.30); }
+function sfxBenarSatu(){ nada(988,0.12,'sine',0.12,0); nada(784,0.22,'triangle',0.12,0.09); }
+function sfxSalahLembut(){ nada(220,0.16,'sawtooth',0.035,0); nada(196,0.26,'sawtooth',0.03,0.13); }
+function sfxTeachback(){ nada(587,0.14,'sine',0.10,0); nada(880,0.14,'sine',0.10,0.12); nada(1175,0.24,'sine',0.09,0.24); }
+function sfxPenutup(){ nada(784,0.13,'triangle',0.12,0); nada(659,0.13,'triangle',0.12,0.12); nada(523,0.16,'triangle',0.12,0.24); nada(1047,0.36,'sine',0.10,0.36); }
+</script>
+</body></html>
