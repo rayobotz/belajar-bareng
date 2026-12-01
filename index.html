@@ -28,7 +28,7 @@ button.ulang{width:100%;background:#fff;color:#b91c1c;border-color:#b91c1c;font-
 </style></head><body>
 <div class="wrap">
 <h1>📱 Jawab di HP</h1>
-<div class="sub">Belajar Bareng Obotz · <span id="judul-set">Sesi #3 · 介護の基本 · Soal 64–68</span><br>Jawabanmu hanya ada di HP ini — tidak tampil di mana pun sampai sesi pencocokan.</div>
+<div class="sub">Belajar Bareng Obotz · <span id="judul-set">Sesi #4 · 医療的ケア · Soal 59–63</span><br>Jawabanmu hanya ada di HP ini — tidak tampil di mana pun sampai sesi pencocokan.</div>
 <div id="bewara" style="display:none;background:#fef3c7;color:#92400e;border-radius:12px;padding:10px 14px;font-size:15px;margin-top:10px">⚠ Kamu sempat keluar dari lembar jawab — tercatat otomatis ya. Tetap jujur, kita belajar bareng 🙏</div>
 <div id="daftar"></div>
 <div id="tempat-kode"></div>
@@ -38,7 +38,7 @@ button.ulang{width:100%;background:#fff;color:#b91c1c;border-color:#b91c1c;font-
 <script>
 // HP-CORE-START
 const HP = (() => {
-  const KUNCI_SIMPAN = "jawab-hp-v1";
+  const KUNCI_SIMPAN = "jawab-hp-v2"; // v2 (Sesi #4): jawaban terikat ke SET_ID — state sesi lama tidak pernah terbaca lagi
   function baru(jumlah){ return { ans: Array(jumlah).fill(null), ganti: Array(jumlah).fill(false), kakonci: Array(jumlah).fill(false), keluar: [] }; }
   function catatKeluar(st, qi){ st.keluar.push({qi:qi, t:new Date().toISOString()}); }
   function jumlahKeluar(st){ return (st.keluar||[]).length; }
@@ -53,14 +53,15 @@ const HP = (() => {
   function kunci(st, qi){ if(st.ans[qi] === null) return false; st.kakonci[qi] = true; return true; }
   function semuaKakonci(st){ return st.kakonci.every(Boolean); }
   function kode(st){ if(!semuaKakonci(st)) return null; return st.ans.join(""); }
-  function simpan(st){ try{ localStorage.setItem(KUNCI_SIMPAN, JSON.stringify(st)); }catch(e){} }
-  function muat(jumlah){ try{ const s = JSON.parse(localStorage.getItem(KUNCI_SIMPAN)); if(s && s.ans && s.ans.length === jumlah){ if(!s.keluar) s.keluar = []; return s; } }catch(e){} return baru(jumlah); }
+  function simpan(st){ try{ st.set = SET_ID; localStorage.setItem(KUNCI_SIMPAN, JSON.stringify(st)); }catch(e){} }
+  function muat(jumlah){ try{ const s = JSON.parse(localStorage.getItem(KUNCI_SIMPAN)); if(s && s.ans && s.ans.length === jumlah && s.set === SET_ID){ if(!s.keluar) s.keluar = []; return s; } }catch(e){} return baru(jumlah); }
   function hapus(){ try{ localStorage.removeItem(KUNCI_SIMPAN); }catch(e){} }
   return { baru, pilih, kunci, semuaKakonci, kode, kodeLengkap, catatKeluar, jumlahKeluar, simpan, muat, hapus };
 })();
 // HP-CORE-END
 
-const SOAL = [64, 65, 66, 67, 68];
+const SOAL = [59, 60, 61, 62, 63];
+const SET_ID = SOAL.join("-"); // identitas set sesi ini; jawaban sesi lain ditolak
 let ST = HP.muat(SOAL.length);
 let qiAktif = 0, catatTerakhir = 0;
 function el(id){ return document.getElementById(id); }
