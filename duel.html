@@ -109,7 +109,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   </div>
 </div>
 
-<div class="kecil putih" style="margin-top:14px">Aturan: tiap pejuang punya 5 nyawa. Jawaban benar pertama = serangan kena, nyawa lawan −1. Jawaban salah = terkunci untuk soal itu. Satu soal 10 detik. Bank soal v1: istilah 認知症 (demensia).</div>
+<div class="kecil putih" style="margin-top:14px">Aturan: tiap pejuang punya 5 nyawa. Jawaban benar pertama = serangan kena, nyawa lawan −1. Jawaban salah = terkunci untuk soal itu. Satu soal 10 detik. Bank soal aktif: istilah 医療的ケア (perawatan medis).</div>
 </div>
 
 <script>
@@ -164,7 +164,7 @@ const DUEL = (() => {
 })();
 // DUEL-CORE-END
 
-const BANK = [
+const BANK_NINCHISHO = [
  { jp:"せん妄", yomi:"せんもう", benar:"Kebingungan akut yang muncul tiba-tiba dan naik-turun", pil:["Kebingungan akut yang muncul tiba-tiba dan naik-turun","Penurunan ingatan perlahan karena penuaan","Melihat sesuatu yang sebenarnya tidak ada","Keyakinan salah yang tidak bisa dikoreksi"] },
  { jp:"認知症", yomi:"にんちしょう", benar:"Penurunan kemampuan berpikir dan mengingat yang mengganggu aktivitas sehari-hari", pil:["Penurunan kemampuan berpikir dan mengingat yang mengganggu aktivitas sehari-hari","Lupa biasa karena faktor usia","Gangguan menelan makanan dan minuman","Berjalan mondar-mandir tanpa tujuan"] },
  { jp:"アルツハイマー型認知症", yomi:"あるつはいまーがたにんちしょう", benar:"Jenis demensia paling sering, diawali gangguan ingatan baru", pil:["Jenis demensia paling sering, diawali gangguan ingatan baru","Demensia akibat stroke yang berulang","Demensia akibat kerusakan bagian depan otak","Kebingungan akut yang muncul tiba-tiba"] },
@@ -178,6 +178,24 @@ const BANK = [
  { jp:"徘徊", yomi:"はいかい", benar:"Berjalan mondar-mandir tanpa tujuan yang jelas", pil:["Berjalan mondar-mandir tanpa tujuan yang jelas","Berteriak memanggil orang di malam hari","Menolak dibantu mandi dan makan","Tidur terus sepanjang hari"] },
  { jp:"嚥下障害", yomi:"えんげしょうがい", benar:"Gangguan menelan makanan atau minuman, mudah tersedak", pil:["Gangguan menelan makanan atau minuman, mudah tersedak","Gangguan mengingat nama orang","Sulit mengenali waktu dan tempat","Berjalan tanpa tujuan"] }
 ];
+
+const BANK_IRYO = [
+ { jp:"喀痰吸引", yomi:"かくたんきゅういん", benar:"Menyedot dahak dari mulut, hidung, atau kanula trakea", pil:["Menyedot dahak dari mulut, hidung, atau kanula trakea","Memberi nutrisi cair lewat selang menuju lambung","Memberi oksigen tambahan lewat selang hidung","Mengeluarkan urine dengan kateter"] },
+ { jp:"経管栄養", yomi:"けいかんえいよう", benar:"Memberi nutrisi dan obat lewat selang langsung ke lambung atau usus", pil:["Memberi nutrisi dan obat lewat selang langsung ke lambung atau usus","Memberi nutrisi lewat infus ke pembuluh vena besar","Menyedot dahak dari jalan napas","Membantu makan lewat mulut dengan makanan lunak"] },
+ { jp:"胃ろう", yomi:"いろう", benar:"Lubang buatan di dinding perut yang terhubung ke lambung untuk memasukkan nutrisi", pil:["Lubang buatan di dinding perut yang terhubung ke lambung untuk memasukkan nutrisi","Lubang buatan pada trakea untuk jalan napas","Lubang buatan di perut sebagai jalan keluar feses","Selang yang dimasukkan lewat hidung sampai ke lambung"] },
+ { jp:"気管カニューレ", yomi:"きかんカニューレ", benar:"Selang melengkung yang dipasang pada lubang trakea untuk menjaga jalan napas", pil:["Selang melengkung yang dipasang pada lubang trakea untuk menjaga jalan napas","Selang untuk mengalirkan urine dari kandung kemih","Selang infus yang dipasang di pembuluh vena","Selang makanan yang dimasukkan lewat hidung"] },
+ { jp:"気管切開", yomi:"きかんせっかい", benar:"Tindakan membuat lubang pada trakea (batang tenggorokan) untuk jalan napas", pil:["Tindakan membuat lubang pada trakea (batang tenggorokan) untuk jalan napas","Tindakan membuat lubang di perut menuju lambung","Menyedot dahak dari dalam kanula trakea","Memasang selang napas lewat mulut ke trakea"] },
+ { jp:"酸素療法", yomi:"さんそりょうほう", benar:"Terapi memberi oksigen tambahan kepada orang yang kekurangan oksigen", pil:["Terapi memberi oksigen tambahan kepada orang yang kekurangan oksigen","Menggunakan alat bantu napas mekanis secara terus-menerus","Menyedot dahak agar jalan napas lega","Mengukur kadar oksigen dalam darah lewat jari"] },
+ { jp:"人工呼吸器", yomi:"じんこうこきゅうき", benar:"Alat mekanis yang membantu atau menggantikan gerakan bernapas", pil:["Alat mekanis yang membantu atau menggantikan gerakan bernapas","Alat yang memekatkan oksigen dari udara ruangan","Alat penjepit jari untuk mengukur kadar oksigen darah","Alat penyedot dahak bertenaga listrik"] },
+ { jp:"導尿", yomi:"どうにょう", benar:"Mengeluarkan urine dengan memasukkan kateter lewat saluran kemih ke kandung kemih", pil:["Mengeluarkan urine dengan memasukkan kateter lewat saluran kemih ke kandung kemih","Membuat lubang buatan di perut untuk jalan keluar urine","Memasukkan nutrisi lewat selang ke lambung","Mencuci bagian dalam kandung kemih dengan cairan steril"] },
+ { jp:"膀胱留置カテーテル", yomi:"ぼうこうりゅうちカテーテル", benar:"Kateter yang dipasang menetap di kandung kemih agar urine mengalir terus ke kantong", pil:["Kateter yang dipasang menetap di kandung kemih agar urine mengalir terus ke kantong","Kateter yang dimasukkan sesaat hanya untuk mengeluarkan urine satu kali","Selang yang dipasang pada lubang trakea","Selang infus yang dipasang di vena dekat jantung"] },
+ { jp:"ストーマ", yomi:"すとーま", benar:"Lubang buatan di dinding perut sebagai jalan keluar feses atau urine", pil:["Lubang buatan di dinding perut sebagai jalan keluar feses atau urine","Lubang buatan di dinding perut yang terhubung ke lambung untuk nutrisi","Lubang pada trakea untuk memasukkan kanula","Luka tekan pada kulit akibat berbaring lama"] },
+ { jp:"中心静脈栄養", yomi:"ちゅうしんじょうみゃくえいよう", benar:"Pemberian nutrisi lengkap lewat infus ke pembuluh vena besar dekat jantung", pil:["Pemberian nutrisi lengkap lewat infus ke pembuluh vena besar dekat jantung","Pemberian nutrisi lewat selang yang terhubung ke lambung","Pemberian cairan infus ke bawah kulit","Pemberian nutrisi lewat mulut secara bertahap"] },
+ { jp:"パルスオキシメーター", yomi:"ぱるすおきしめーたー", benar:"Alat penjepit di jari untuk mengukur kadar oksigen dalam darah (SpO2)", pil:["Alat penjepit di jari untuk mengukur kadar oksigen dalam darah (SpO2)","Alat untuk memekatkan oksigen dari udara","Alat bantu napas mekanis untuk di rumah","Alat penyedot dahak dan lendir"] }
+];
+
+// Bank aktif malam ini: 医療的ケア (Sesi #4). Untuk sesi 認知症, ganti baris di bawah menjadi: const BANK = BANK_NINCHISHO;
+const BANK = BANK_IRYO;
 
 function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
