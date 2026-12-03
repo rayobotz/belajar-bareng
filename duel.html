@@ -109,7 +109,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   </div>
 </div>
 
-<div class="kecil putih" style="margin-top:14px">Aturan: tiap pejuang punya 5 nyawa. Jawaban benar pertama = serangan kena, nyawa lawan −1. Jawaban salah = terkunci untuk soal itu. Satu soal 10 detik. Bank soal aktif: istilah 医療的ケア (perawatan medis).</div>
+<div class="kecil putih" style="margin-top:14px">Aturan: tiap pejuang punya 5 nyawa. Jawaban benar pertama = serangan kena, nyawa lawan −1. Jawaban salah = terkunci untuk soal itu. Satu soal 10 detik. Bank soal aktif: istilah 発達と老化の理解 (perkembangan & penuaan).</div>
 </div>
 
 <script>
@@ -194,8 +194,23 @@ const BANK_IRYO = [
  { jp:"パルスオキシメーター", yomi:"ぱるすおきしめーたー", benar:"Alat penjepit di jari untuk mengukur kadar oksigen dalam darah (SpO2)", pil:["Alat penjepit di jari untuk mengukur kadar oksigen dalam darah (SpO2)","Alat untuk memekatkan oksigen dari udara","Alat bantu napas mekanis untuk di rumah","Alat penyedot dahak dan lendir"] }
 ];
 
-// Bank aktif malam ini: 医療的ケア (Sesi #4). Untuk sesi 認知症, ganti baris di bawah menjadi: const BANK = BANK_NINCHISHO;
-const BANK = BANK_IRYO;
+const BANK_HATTATSU = [
+ { jp:"結晶性知能", yomi:"けっしょうせいちのう", benar:"Kecerdasan dari pengalaman dan pengetahuan yang terkumpul, terjaga sampai usia lanjut", pil:["Kecerdasan dari pengalaman dan pengetahuan yang terkumpul, terjaga sampai usia lanjut","Kemampuan memecahkan masalah yang sama sekali baru di tempat","Kemampuan mengingat kejadian yang baru saja terjadi","Kecerdasan yang turun tajam pada usia 40-50-an"] },
+ { jp:"流動性知能", yomi:"りゅうどうせいちのう", benar:"Kemampuan memecahkan masalah baru di tempat, menurun sejak usia paruh baya", pil:["Kemampuan memecahkan masalah baru di tempat, menurun sejak usia paruh baya","Kecerdasan dari pengetahuan yang terkumpul seumur hidup","Kemampuan berbahasa yang naik sampai usia 70-an","Kecerdasan yang tidak berubah sepanjang hidup"] },
+ { jp:"暗順応", yomi:"あんじゅんのう", benar:"Penyesuaian mata saat berpindah dari tempat terang ke tempat gelap", pil:["Penyesuaian mata saat berpindah dari tempat terang ke tempat gelap","Penyesuaian mata saat melihat benda yang sangat dekat","Kemampuan mata membedakan warna dengan jelas","Gerakan mata mengikuti benda yang bergerak cepat"] },
+ { jp:"老年症候群", yomi:"ろうねんしょうこうぐん", benar:"Kumpulan gangguan khas lansia, seperti mudah jatuh, sulit menahan kencing, dan kurang gizi", pil:["Kumpulan gangguan khas lansia, seperti mudah jatuh, sulit menahan kencing, dan kurang gizi","Penyakit tunggal yang hanya menyerang orang berusia 80 tahun ke atas","Nama lain dari demensia pada lansia","Kumpulan gejala awal penyakit jantung pada lansia"] },
+ { jp:"サクセスフル・エイジング", yomi:"さくせすふる・えいじんぐ", benar:"Menua dengan tetap aktif, beradaptasi memakai alat bantu atau cara baru", pil:["Menua dengan tetap aktif, beradaptasi memakai alat bantu atau cara baru","Menua tanpa mengalami penyakit apa pun sama sekali","Menua dengan berhenti dari semua kegiatan sosial","Hidup paling lama di antara teman-teman seusianya"] },
+ { jp:"人見知り", yomi:"ひとみしり", benar:"Reaksi cemas bayi pada orang asing, muncul sekitar umur 6 bulan", pil:["Reaksi cemas bayi pada orang asing, muncul sekitar umur 6 bulan","Sikap malu anak saat pertama masuk sekolah dasar","Reaksi takut lansia saat bertemu orang baru","Masa anak menolak semua orang termasuk ibunya"] },
+ { jp:"語彙爆発", yomi:"ごいばくはつ", benar:"Lonjakan jumlah kosakata anak sekitar umur 1,5-2 tahun", pil:["Lonjakan jumlah kosakata anak sekitar umur 1,5-2 tahun","Masa anak mulai menangis keras tanpa sebab","Lonjakan pertumbuhan tinggi badan pada masa pubertas","Masa anak mengulang kata yang sama terus-menerus"] },
+ { jp:"神経性無食欲症", yomi:"しんけいせいむしょくよくしょう", benar:"Gangguan makan dengan ketakutan kuat menjadi gemuk, paling sering pada remaja perempuan", pil:["Gangguan makan dengan ketakutan kuat menjadi gemuk, paling sering pada remaja perempuan","Gangguan makan karena tidak ada nafsu makan setelah operasi","Kebiasaan makan berlebihan tanpa bisa berhenti","Gangguan menelan makanan pada lansia"] },
+ { jp:"自己防衛（装甲）型", yomi:"じこぼうえい（そうこう）がた", benar:"Tipe lansia yang melawan kecemasan menua dengan berusaha keras tetap muda dan aktif", pil:["Tipe lansia yang melawan kecemasan menua dengan berusaha keras tetap muda dan aktif","Tipe lansia yang menerima ketuaan dengan tenang dan puas","Tipe lansia yang menyalahkan orang lain atas ketidakpuasannya","Tipe lansia yang santai menikmati masa pensiun tanpa kegiatan"] },
+ { jp:"エイジズム", yomi:"えいじずむ", benar:"Prasangka atau perlakuan tidak adil karena usia, misalnya anggapan semua lansia pasti pikun", pil:["Prasangka atau perlakuan tidak adil karena usia, misalnya anggapan semua lansia pasti pikun","Kesadaran seseorang bahwa dirinya telah menua","Teori tentang tahapan perkembangan manusia","Sikap menerima penuaan dengan positif"] },
+ { jp:"老性自覚", yomi:"ろうせいじかく", benar:"Kesadaran seseorang bahwa dirinya telah menua", pil:["Kesadaran seseorang bahwa dirinya telah menua","Prasangka buruk terhadap orang lanjut usia","Rasa takut berlebihan terhadap kematian","Kehilangan ingatan karena faktor usia"] },
+ { jp:"骨粗鬆症", yomi:"こつそしょうしょう", benar:"Tulang menjadi rapuh dan mudah patah, berkaitan erat dengan sindrom geriatri", pil:["Tulang menjadi rapuh dan mudah patah, berkaitan erat dengan sindrom geriatri","Peradangan sendi yang membuat jari kaku di pagi hari","Penipisan otot karena kurang bergerak","Penyempitan pembuluh darah pada lansia"] }
+];
+
+// Bank aktif malam ini: 発達と老化の理解 (Sesi #5). Bank lain tersimpan: ganti baris di bawah menjadi BANK_NINCHISHO / BANK_IRYO / BANK_HATTATSU sesuai sesi.
+const BANK = BANK_HATTATSU;
 
 function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
