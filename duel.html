@@ -19,15 +19,18 @@ button.utama{background:var(--teal);color:#fff}
 button.emas{background:var(--emas);border-color:var(--emas);color:#451a03}
 button:disabled{opacity:.45;cursor:not-allowed}
 .kodebesar{background:#08201d;color:#fbbf24;border-radius:16px;text-align:center;padding:18px 10px;font-size:52px;font-weight:800;letter-spacing:14px;margin:12px 0}
+.salah{color:#b91c1c;font-size:15px;font-weight:700;margin-top:12px;background:#fee2e2;border-radius:10px;padding:9px 12px;text-align:left}
+.tautan{background:#fff;border:1.5px dashed var(--teal);border-radius:10px;padding:10px;font-size:14.5px;word-break:break-all;color:#134e4a;margin:8px 0;text-align:left}
+.peran{font-weight:800;font-size:18.5px;margin-bottom:4px;color:#0b2220}
 .statusnet{text-align:center;color:#fbbf24;font-size:13.5px;min-height:18px}
 .petarung{display:flex;gap:10px}
-.petarung .kotak{flex:1;border-radius:14px;padding:10px 12px;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.petarung .kotak{flex:1;border-radius:14px;padding:10px 12px;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3);position:relative}
 .kotak.merah{background:linear-gradient(160deg,#991b1b,#dc2626)}
 .kotak.biru{background:linear-gradient(160deg,#1e3a8a,#2563eb)}
 .kotak .nm{font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kotak .hp{font-size:21px;letter-spacing:2px}
 .kotak .sudut{font-size:11.5px;opacity:.85;font-weight:700;letter-spacing:1px}
-.vs{align-self:center;color:var(--emas);font-weight:900;font-size:20px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.vs{align-self:center;color:#451a03;font-weight:900;font-size:19px;background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b);border-radius:50%;width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 -3px 6px rgba(0,0,0,.25)}
 .istilah{text-align:center;padding:20px 10px 8px}
 .istilah .jp{font-size:40px;font-weight:800;color:#0b2220;line-height:1.5}
 .istilah rt{font-size:15px;color:var(--teal);font-weight:700}
@@ -47,6 +50,27 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .kecil{font-size:13.5px;color:#555;text-align:center}
 .putih{color:#ccfbf1}
 #btn-suara{position:fixed;top:10px;right:10px;width:52px;height:52px;border-radius:50%;font-size:24px;padding:0;margin:0;background:var(--krem);border:2px solid var(--emas);box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:50;line-height:1}
+.indikator{font-size:12.5px;font-weight:700;min-height:17px}
+.lampu{position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:#3f3f46;border:2px solid rgba(255,255,255,.55)}
+.lampu.nyala{background:radial-gradient(circle at 35% 35%,#fef08a,#f59e0b);box-shadow:0 0 16px 5px rgba(245,158,11,.85);animation:lampukedip .28s 2}
+@keyframes lampukedip{50%{transform:scale(1.25)}}
+.hpbar{height:13px;background:rgba(0,0,0,.38);border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.hpbar>i{display:block;height:100%;border-radius:99px;transition:width .55s ease;width:100%}
+.kartu.soal{background:linear-gradient(180deg,#0d3531,#08201d);border:2px solid var(--emas);box-shadow:0 0 0 3px rgba(245,158,11,.22),0 14px 34px rgba(0,0,0,.5);color:#fefef8}
+.kartu.soal .kecil{color:#a7f3d0}
+.kartu.soal .detik{color:#fbbf24}
+.kartu.soal .istilah .jp{color:#fff;text-shadow:0 0 18px rgba(251,191,36,.55)}
+.kartu.soal .waktu{background:#134e4a}
+#pengumuman{position:fixed;top:34%;left:50%;transform:translate(-50%,-50%) scale(.6);background:rgba(8,32,29,.93);color:#fbbf24;border:2.5px solid var(--emas);border-radius:18px;padding:16px 22px;font-size:29px;font-weight:900;text-align:center;opacity:0;pointer-events:none;z-index:60;box-shadow:0 12px 40px rgba(0,0,0,.5);max-width:88vw}
+#pengumuman.tampil{animation:muncul 1.5s ease forwards}
+@keyframes muncul{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}20%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+.pukulan{animation:pukulan .45s}
+@keyframes pukulan{0%{filter:brightness(1)}20%{filter:brightness(1.9) saturate(.4)}40%{transform:translateX(-5px)}60%{transform:translateX(5px)}100%{filter:brightness(1);transform:translateX(0)}}
+.percik{position:absolute;pointer-events:none;font-size:17px;animation:percik .65s ease-out forwards;z-index:5}
+@keyframes percik{to{transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(40deg);opacity:0}}
+.kotak.kritis{animation:denyut 1s ease-in-out infinite}
+@keyframes denyut{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.pilihan rt{font-size:12px;color:var(--teal)}
 .getar{animation:getar .4s}
 @keyframes getar{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 </style></head><body>
@@ -61,33 +85,46 @@ button:disabled{opacity:.45;cursor:not-allowed}
   <div class="kartu">
     <label for="nama">Nama pejuangmu</label>
     <input id="nama" maxlength="16" placeholder="mis. Ray" autocomplete="off">
-    <button class="utama" id="btn-buat">🛡️ Buat Ruangan (jadi Pejuang Merah)</button>
-    <label for="kode" style="margin-top:18px">Punya kode ruangan dari teman?</label>
-    <input id="kode" class="kode" maxlength="4" inputmode="numeric" placeholder="0000">
-    <button id="btn-gabung">⚔️ Gabung (jadi Pejuang Biru)</button>
-    <div class="kecil" style="margin-top:12px">Satu ruangan dua pejuang. Kode ruangan 4 angka — sebutkan ke temanmu lewat Meet atau WA.</div>
+    <div class="kecil" style="text-align:left">Nama tersimpan di HP ini — duel berikutnya sudah langsung terisi, tinggal tekan Masuk.</div>
+    <div id="blok-kode">
+      <label for="kode" style="margin-top:18px">Punya kode dari teman? Isi di sini.<br>Kalau kamu yang membuat ruangan, kosongkan saja.</label>
+      <input id="kode" class="kode" maxlength="4" inputmode="numeric" placeholder="0000">
+    </div>
+    <div id="info-tautan" class="kecil" style="display:none;text-align:left;margin-top:14px"></div>
+    <div class="salah" id="salah-kode" style="display:none"></div>
+    <button class="utama" id="btn-masuk" style="font-size:21px;padding:16px 0">⚔️ Masuk</button>
+    <div class="kecil" style="margin-top:12px">Kode kosong → kamu membuat ruangan, jadi Pejuang 🔴 Merah.<br>Kode terisi → kamu bergabung ke ruangan teman, jadi Pejuang 🔵 Biru.</div>
   </div>
 </div>
 
 <!-- TUNGGU -->
 <div id="layar-tunggu" style="display:none">
   <div class="kartu" style="text-align:center">
-    <div class="kecil">KODE RUANGANMU — sebutkan ke lawanmu</div>
+    <div class="peran" id="peran-tunggu"></div>
+    <div class="kecil" id="label-kode">KODE RUANGANMU — bagikan ke lawanmu</div>
     <div class="kodebesar" id="kode-ruangan">----</div>
+    <div id="blok-bagi" style="display:none">
+      <div class="kecil">Atau kirim tautan ini lewat WA — lawanmu tinggal isi nama, langsung tersambung:</div>
+      <div class="tautan" id="tautan-bagi"></div>
+      <button id="btn-salin" style="margin-top:2px">📋 Salin Tautan</button>
+    </div>
     <div id="isi-tunggu"></div>
     <button class="emas" id="btn-mulai" style="display:none">🔥 MULAI DUEL</button>
     <div class="kecil" id="catatan-tunggu"></div>
+    <div class="kecil" style="margin-top:10px">🏆 Siapa cepat, dia yang dapat — seperti cerdas cermat.</div>
+    <button id="btn-kembali">← Keluar Ruangan</button>
   </div>
 </div>
 
 <!-- DUEL -->
 <div id="layar-duel" style="display:none">
   <div class="petarung">
-    <div class="kotak merah" id="kotak-P1"><div class="sudut">SUDUT MERAH</div><div class="nm" id="nama-P1">Pejuang 1</div><div class="hp" id="hp-P1"></div></div>
+    <div class="kotak merah" id="kotak-P1"><div class="sudut">PODIUM 🔴 MERAH</div><div class="lampu" id="lampu-P1"></div><div class="nm" id="nama-P1">Pejuang 1</div><div class="hpbar"><i id="hpbar-P1"></i></div><div class="hp" id="hp-P1"></div><div class="indikator" id="indikator-P1"></div></div>
     <div class="vs">VS</div>
-    <div class="kotak biru" id="kotak-P2"><div class="sudut">SUDUT BIRU</div><div class="nm" id="nama-P2">Pejuang 2</div><div class="hp" id="hp-P2"></div></div>
+    <div class="kotak biru" id="kotak-P2"><div class="sudut">PODIUM 🔵 BIRU</div><div class="lampu" id="lampu-P2"></div><div class="nm" id="nama-P2">Pejuang 2</div><div class="hpbar"><i id="hpbar-P2"></i></div><div class="hp" id="hp-P2"></div><div class="indikator" id="indikator-P2"></div></div>
   </div>
-  <div class="kartu">
+  <div id="pengumuman"></div>
+  <div class="kartu soal">
     <div class="kecil" id="info-soal">Bersiap…</div>
     <div class="baner" id="baner"></div>
     <div class="istilah" id="tempat-istilah"></div>
@@ -109,21 +146,15 @@ button:disabled{opacity:.45;cursor:not-allowed}
   </div>
 </div>
 
-<div class="kecil putih" style="margin-top:14px">Aturan: tiap pejuang punya 5 nyawa. Jawaban benar pertama = serangan kena, nyawa lawan −1. Jawaban salah = terkunci untuk soal itu. Satu soal 10 detik. Bank soal aktif: istilah 発達と老化の理解 (perkembangan & penuaan).</div>
+<div class="kecil putih" style="margin-top:14px">Aturan: tiap pejuang punya 7 nyawa. Paling cepat & benar = menyerang (Ronde 3: kerusakan ×2). 2× benar beruntun = combo (+1 kerusakan), 3× = perisai penahan satu serangan. Tiga mode soal bergantian: istilah→arti, arti→istilah, dan benar/salah. Satu soal 10 detik. Bank soal aktif: istilah 発達と老化の理解 (perkembangan & penuaan).</div>
 </div>
 
 <script>
 // DUEL-CORE-START
 const DUEL = (() => {
-  const MAXHP = 5, QTIME = 10000;
-  function baru(){ return { players:{}, started:false, order:[], qn:-1, qOpen:false, qTs:0, resolved:{}, locked:{}, hp:{P1:MAXHP, P2:MAXHP}, winner:null, phase:"lobby" }; }
+  const MAXHP = 7, QTIME = 10000;
+  function baru(){ return { players:{}, started:false, order:[], qn:-1, qOpen:false, qTs:0, qMode:"arti", qShow:-1, qCount:0, qRound:1, pass:1, resolved:{}, locked:{}, hp:{P1:MAXHP, P2:MAXHP}, streak:{P1:0, P2:0}, shield:{P1:false, P2:false}, lastHit:null, winner:null, phase:"lobby" }; }
   function lawan(p){ return p === "P1" ? "P2" : "P1"; }
-  function cekAkhirBank(st){
-    if(st.started && !st.winner && st.order.length > 0 && st.qn === st.order.length - 1 && !st.qOpen && st.resolved[st.qn] !== undefined){
-      st.winner = st.hp.P1 === st.hp.P2 ? "seri" : (st.hp.P1 > st.hp.P2 ? "P1" : "P2");
-      st.phase = "selesai";
-    }
-  }
   function apply(st, ev){
     if(!ev || !ev.t) return st;
     switch(ev.t){
@@ -133,31 +164,50 @@ const DUEL = (() => {
       case "start":
         st.started = true; st.order = (ev.order || []).slice();
         st.hp = { P1: MAXHP, P2: MAXHP }; st.resolved = {}; st.locked = {};
-        st.qn = -1; st.qOpen = false; st.winner = null; st.phase = "battle";
+        st.streak = { P1: 0, P2: 0 }; st.shield = { P1: false, P2: false };
+        st.qn = -1; st.qOpen = false; st.qCount = 0; st.qRound = 1; st.pass = 1; st.lastHit = null; st.winner = null; st.phase = "battle";
+        break;
+      case "order":
+        // putaran bank habis: urutan baru dari tuan rumah, pertandingan jalan terus
+        if(st.phase !== "battle" || st.winner) break;
+        st.order = (ev.order || []).slice();
+        st.qn = -1; st.qOpen = false; st.resolved = {}; st.locked = {}; st.pass++;
         break;
       case "q":
         if(st.phase !== "battle" || st.winner) break;
         st.qn = ev.n; st.qTs = ev.ts || 0; st.qOpen = true; st.locked = {};
+        st.qMode = ev.m || "arti"; st.qShow = (ev.s !== undefined ? ev.s : -1);
+        st.qCount++; st.qRound = Math.floor((st.qCount - 1) / 6) + 1;
+        st.lastHit = null;
         break;
       case "ans": {
         if(!st.qOpen || ev.n !== st.qn || st.resolved[ev.n] !== undefined) break;
         if(ev.ok){
-          st.resolved[ev.n] = ev.p;
-          st.hp[lawan(ev.p)] = Math.max(0, st.hp[lawan(ev.p)] - 1);
+          const p = ev.p, l = lawan(p);
+          st.streak[p]++; st.streak[l] = 0;
+          if(st.streak[p] >= 3 && !st.shield[p]) st.shield[p] = true;
+          let dmg = st.qRound >= 3 ? 2 : 1;
+          const combo = st.streak[p] >= 2;
+          if(combo) dmg += 1;
+          let blocked = false;
+          if(st.shield[l]){ st.shield[l] = false; dmg = 0; blocked = true; }
+          st.hp[l] = Math.max(0, st.hp[l] - dmg);
+          st.lastHit = { p, dmg, combo, blocked };
+          st.resolved[ev.n] = p;
           st.qOpen = false;
-          if(st.hp[lawan(ev.p)] <= 0){ st.winner = ev.p; st.phase = "selesai"; }
+          if(st.hp[l] <= 0){ st.winner = p; st.phase = "selesai"; }
         } else {
+          st.streak[ev.p] = 0;
           st.locked[ev.p] = true;
-          if(st.locked.P1 && st.locked.P2){ st.resolved[ev.n] = "none"; st.qOpen = false; }
+          if(st.locked.P1 && st.locked.P2){ st.resolved[ev.n] = "none"; st.qOpen = false; st.streak.P1 = 0; st.streak.P2 = 0; }
         }
         break; }
       case "to":
-        if(st.qOpen && ev.n === st.qn && st.resolved[ev.n] === undefined){ st.resolved[ev.n] = "none"; st.qOpen = false; }
+        if(st.qOpen && ev.n === st.qn && st.resolved[ev.n] === undefined){ st.resolved[ev.n] = "none"; st.qOpen = false; st.streak.P1 = 0; st.streak.P2 = 0; }
         break;
       case "reset": {
         const pl = st.players; const s = baru(); s.players = pl; return s; }
     }
-    cekAkhirBank(st);
     return st;
   }
   return { baru, apply, MAXHP, QTIME, lawan };
@@ -222,6 +272,30 @@ let klien = null, topik = "";
 let soalTampil = -1, jawabanku = null, kunciUI = false;
 let detikTerakhir = 99, jingleRuangan = false, suaraAkhir = false;
 let timerInterval = null, jadwalQBerikut = null, jadwalToHost = null, prevHpSaya = DUEL.MAXHP;
+let rondeTerakhir = 1, nilaiJawaban = () => false;
+let prevShield = { P1: false, P2: false }, timerPengumuman = null;
+function pengumuman(teks){
+  const p = el("pengumuman"); if(!p) return;
+  p.textContent = teks;
+  p.classList.remove("tampil"); void p.offsetWidth; p.classList.add("tampil");
+  clearTimeout(timerPengumuman);
+  timerPengumuman = setTimeout(() => p.classList.remove("tampil"), 1550);
+}
+function percik(kotak){
+  if(!kotak || typeof document === "undefined" || !document.createElement) return;
+  const sym = ["💥", "✦", "⚡", "✧"];
+  for(let i = 0; i < 7; i++){
+    const s = document.createElement("span");
+    s.className = "percik";
+    s.textContent = sym[i % sym.length];
+    s.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+    s.style.setProperty("--dy", (Math.random() * -70 - 10) + "px");
+    s.style.left = (30 + Math.random() * 40) + "%";
+    s.style.top = "30%";
+    kotak.appendChild(s);
+    setTimeout(() => { if(s.remove) s.remove(); }, 700);
+  }
+}
 let brokerIdx = 0, pernahSambung = false;
 const BROKERS = ["wss://broker.hivemq.com:8884/mqtt", "wss://broker.emqx.io:8084/mqtt"];
 
@@ -244,18 +318,63 @@ function masukRuangan(sebagai, kode){
   myP = sebagai; kodeRoom = kode; topik = "obotz/duel/v1/" + kode;
   if(klien && klien.connected) klien.subscribe(topik);
   el("kode-ruangan").textContent = kode;
+  el("peran-tunggu").textContent = sebagai === "P1" ? "Kamu Pejuang 🔴 Merah" : "Kamu Pejuang 🔵 Biru";
+  el("label-kode").textContent = sebagai === "P1" ? "KODE RUANGANMU — bagikan ke lawanmu" : "KODE RUANGAN TEMPATMU BERGABUNG";
+  if(sebagai === "P1"){
+    el("tautan-bagi").textContent = location.origin + location.pathname + "?k=" + kode;
+    el("blok-bagi").style.display = "block";
+  } else {
+    el("blok-bagi").style.display = "none";
+  }
   tampil("layar-tunggu");
   // beri waktu subscribe, lalu umumkan kehadiran (diulang sekali untuk keandalan)
   setTimeout(() => kirim({ t: "join", p: myP, name: namaSaya }), 350);
   setTimeout(() => kirim({ t: "join", p: myP, name: namaSaya }), 1400);
   gambarTunggu();
 }
-el("btn-buat").onclick = () => { masukRuangan("P1", String(Math.floor(1000 + Math.random() * 9000))); };
-el("btn-gabung").onclick = () => {
-  const k = (el("kode").value || "").trim();
-  if(!/^\d{4}$/.test(k)){ alert("Kode ruangan 4 angka — minta ke temanmu yang membuat ruangan."); return; }
-  masukRuangan("P2", k);
+// ===== LOBI SATU LAYAR — nama + kode opsional + satu tombol Masuk =====
+function kodeDariTautan(){
+  try{ const k = new URLSearchParams(location.search).get("k"); return /^\d{4}$/.test(k || "") ? k : ""; }catch(e){ return ""; }
+}
+function simpanNama(){
+  const v = (el("nama").value || "").trim();
+  try{ if(v) localStorage.setItem("duelNama", v); }catch(e){}
+}
+el("btn-masuk").onclick = () => {
+  simpanNama();
+  const k = kodeDariTautan() || (el("kode").value || "").trim();
+  if(k){
+    if(!/^\d{4}$/.test(k)){
+      const s = el("salah-kode");
+      s.textContent = "⚠ Kode harus 4 angka — periksa lagi kode dari temanmu, perbaiki di kolom kode, lalu tekan Masuk sekali lagi.";
+      s.style.display = "block";
+      return;
+    }
+    el("salah-kode").style.display = "none";
+    masukRuangan("P2", k);
+  } else {
+    masukRuangan("P1", String(Math.floor(1000 + Math.random() * 9000)));
+  }
 };
+el("btn-salin").onclick = () => {
+  const selesai = () => { el("btn-salin").textContent = "✅ Tautan Tersalin"; setTimeout(() => { el("btn-salin").textContent = "📋 Salin Tautan"; }, 2200); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(el("tautan-bagi").textContent).then(selesai).catch(() => {}); }
+};
+el("btn-kembali").onclick = () => { location.reload(); };
+// nama tersimpan dari duel sebelumnya — langsung terisi, bisa diedit di tempat
+try{ const n = localStorage.getItem("duelNama"); if(n) el("nama").value = n; }catch(e){}
+el("nama").addEventListener("input", simpanNama);
+// tautan berkode (?k=KODE): kolom kode disembunyikan — kode sudah terbawa tautan,
+// lawan cukup isi nama lalu tekan Masuk untuk langsung tersambung sebagai Biru
+(function(){
+  const k = kodeDariTautan();
+  if(k){
+    el("blok-kode").style.display = "none";
+    const info = el("info-tautan");
+    info.style.display = "block";
+    info.innerHTML = "🔵 Kamu diundang masuk ruangan berkode <b>" + k + "</b>. Isi namamu, lalu tekan <b>Masuk</b> — kamu langsung tersambung sebagai Pejuang Biru.";
+  }
+})();
 el("btn-mulai").onclick = () => {
   if(myP !== "P1") return;
   const order = acak(BANK.map((_, i) => i));
@@ -277,34 +396,69 @@ function gambarTunggu(){
     `<div style="font-size:17px;margin:6px 0">🔵 <b>${esc(namaP("P2"))}</b> ${ada2 ? "✅" : "…menunggu"}</div>`;
   if(myP === "P1"){
     el("btn-mulai").style.display = ada2 ? "block" : "none";
-    el("catatan-tunggu").textContent = ada2 ? "Lawan sudah masuk — tekan MULAI DUEL!" : "Sebutkan kode di atas ke lawanmu, lalu tunggu dia gabung.";
+    el("catatan-tunggu").textContent = ada2 ? "Lawan sudah masuk — tekan MULAI DUEL!" : "Bagikan kode atau tautan di atas ke lawanmu, lalu tunggu dia gabung.";
   } else {
     el("btn-mulai").style.display = "none";
-    el("catatan-tunggu").textContent = ada1 ? "Kamu sudah masuk. Tunggu Pejuang Merah menekan MULAI DUEL…" : "Menghubungi ruangan… pastikan kodenya benar.";
+    el("catatan-tunggu").textContent = ada1 ? "Kamu sudah masuk. Tunggu Pejuang Merah menekan MULAI DUEL…" : "Menghubungi ruangan… pastikan kodenya benar. Kalau lama tidak tersambung, tekan ← Keluar Ruangan lalu periksa lagi kodenya.";
   }
 }
 
 function sesudahEvent(ev){
-  if(ev.t === "start" || ev.t === "reset") suaraAkhir = false;
+  // tuan rumah mengumumkan ulang kehadirannya begitu tamu masuk,
+  // supaya tamu langsung melihat nama Merah (bukan nama cadangan)
+  if(ev.t === "join" && myP === "P1" && ev.p === "P2"){ kirim({ t: "join", p: "P1", name: namaSaya }); }
+  if(ev.t === "start" || ev.t === "reset"){ suaraAkhir = false; rondeTerakhir = 1; prevShield = { P1: false, P2: false }; }
   if(ST.phase === "lobby"){ tampil("layar-tunggu"); gambarTunggu(); }
   if(ST.phase === "battle"){ tampil("layar-duel"); gambarPetarung(); }
   if(ev.t === "q"){ siapkanSoal(); }
   if(ev.t === "ans" || ev.t === "to"){ gambarPetarung(); gambarBaner(); }
+  if(ev.t === "ans" && !ST.winner && ST.hp[myP] <= 2 && ST.hp[myP] > 0) SFX.jantung();
+  if(ev.t === "ans"){
+    const lp = el(ev.p === "P1" ? "lampu-P1" : "lampu-P2"); if(lp) lp.classList.add("nyala");
+    if(ST.lastHit && !ST.lastHit.blocked){
+      const korban = DUEL.lawan(ST.lastHit.p);
+      const kk = el(korban === "P1" ? "kotak-P1" : "kotak-P2");
+      if(kk){ kk.classList.remove("pukulan"); void kk.offsetWidth; kk.classList.add("pukulan"); percik(kk); }
+      if(ST.lastHit.combo) pengumuman(`🔥 COMBO ×${ST.streak[ST.lastHit.p]}!`);
+    } else if(ST.lastHit && ST.lastHit.blocked){
+      pengumuman("🛡️ PERISAI MENAHAN SERANGAN!");
+    }
+  }
+  ["P1", "P2"].forEach(p => { if(ST.shield[p] && !prevShield[p]) pengumuman(`🛡️ ${namaP(p)} DAPAT PERISAI!`); });
+  prevShield = { P1: !!ST.shield.P1, P2: !!ST.shield.P2 };
   if(ST.phase === "battle") hostMengemudi();
   if(ST.winner){ setTimeout(gambarMenang, 1400); }
   if(ST.hp[myP] < prevHpSaya){ SFX.aduh(); const k = el(myP === "P1" ? "kotak-P1" : "kotak-P2"); if(k){ k.classList.remove("getar"); void k.offsetWidth; k.classList.add("getar"); } if(navigator.vibrate) navigator.vibrate(200); }
   prevHpSaya = ST.hp[myP];
 }
 
+function buatSoal(n){
+  const bankIdx = ST.order[n];
+  const mode = ["arti", "istilah", "bs"][ST.qCount % 3];
+  let s = bankIdx;
+  if(mode === "bs" && Math.random() < 0.5){
+    do { s = Math.floor(Math.random() * BANK.length); } while(s === bankIdx);
+  }
+  return { t: "q", n, ts: Date.now() + 1500, m: mode, s };
+}
 function hostMengemudi(){
   if(myP !== "P1" || ST.winner) return;
   if(!ST.qOpen && ST.resolved[ST.qn] !== undefined || (!ST.qOpen && ST.qn === -1)){
-    if(ST.qn < ST.order.length - 1 && !jadwalQBerikut){
-      jadwalQBerikut = setTimeout(() => {
-        jadwalQBerikut = null;
-        if(ST.winner || ST.qOpen) return;
-        kirim({ t: "q", n: ST.qn + 1, ts: Date.now() + 1500 });
-      }, ST.qn === -1 ? 600 : 2100);
+    if(!jadwalQBerikut){
+      if(ST.qn >= 0 && ST.qn >= ST.order.length - 1){
+        // putaran bank habis — acak ulang urutannya; pertandingan jalan terus sampai ada yang tumbang
+        jadwalQBerikut = setTimeout(() => {
+          jadwalQBerikut = null;
+          if(ST.winner) return;
+          kirim({ t: "order", order: acak(BANK.map((_, i) => i)) });
+        }, 1200);
+      } else if(ST.qn < ST.order.length - 1){
+        jadwalQBerikut = setTimeout(() => {
+          jadwalQBerikut = null;
+          if(ST.winner || ST.qOpen) return;
+          kirim(buatSoal(ST.qn + 1));
+        }, ST.qn === -1 ? 600 : 2100);
+      }
     }
   }
   if(ST.qOpen && !jadwalToHost){
@@ -314,24 +468,54 @@ function hostMengemudi(){
   }
 }
 
+function labelMode(m){ return m === "istilah" ? "Arti → Istilah" : (m === "bs" ? "⚡ Benar / Salah" : "Istilah → Arti"); }
+function infoSoalTeks(){ return `Soal ke-${ST.qCount} · Ronde ${ST.qRound}${ST.qRound >= 3 ? " (serangan ×2)" : ""} · Mode: ${labelMode(ST.qMode)}`; }
 function siapkanSoal(){
   soalTampil = -1; jawabanku = null; kunciUI = false;
   el("baner").style.display = "none"; el("baner").className = "baner";
-  el("tempat-istilah").innerHTML = `<div class="kecil" style="font-size:17px">⚔️ Soal ${ST.qn + 1} dari ${ST.order.length} — bersiap…</div>`;
+  ["lampu-P1", "lampu-P2"].forEach(id => el(id).classList.remove("nyala"));
+  let kepala = `⚔️ Soal ke-${ST.qCount} — bersiap…`;
+  if(ST.qRound > rondeTerakhir){
+    rondeTerakhir = ST.qRound;
+    if(ST.qCount > 1){
+      kepala = `🔔 RONDE ${ST.qRound}${ST.qRound >= 3 ? " — RONDE PAMUNGKAS! Serangan ×2" : ""}`; SFX.ronde();
+      pengumuman(ST.qRound >= 3 ? "⚡ RONDE PAMUNGKAS — SERANGAN ×2!" : `🔔 RONDE ${ST.qRound}`);
+    }
+  }
+  let isi = `<div class="kecil" style="font-size:17px">${kepala}</div>`;
+  if(ST.pass > 1 && ST.qn === 0) isi += `<div class="kecil">🔀 Putaran ${ST.pass} — bank soal diacak ulang, pertandingan lanjut sampai ada yang tumbang!</div>`;
+  if(ST.qCount === 1) isi += `<div class="kecil" style="margin-top:6px">Aturan singkat: paling cepat & benar = menyerang. 2× benar beruntun = combo (+1), 3× = perisai. Ronde 3 serangan ×2. Tiga mode soal bergantian.</div>`;
+  el("tempat-istilah").innerHTML = isi;
   el("tempat-pilihan").innerHTML = "";
-  el("info-soal").textContent = `Soal ${ST.qn + 1} dari ${ST.order.length}`;
+  el("info-soal").textContent = infoSoalTeks();
   const tunda = Math.max(0, ST.qTs - Date.now());
   setTimeout(() => { if(ST.qOpen && ST.qn >= 0) tampilSoal(); }, tunda);
 }
 
 function tampilSoal(){
-  const soal = BANK[ST.order[ST.qn]]; if(!soal) return;
+  const bankIdx = ST.order[ST.qn]; const soal = BANK[bankIdx]; if(!soal) return;
   soalTampil = ST.qn;
   detikTerakhir = 99;
   SFX.siap();
-  el("tempat-istilah").innerHTML = `<div class="jp"><ruby>${esc(soal.jp)}<rt>${esc(soal.yomi)}</rt></ruby></div><div class="kecil">Istilah ini artinya…?</div>`;
-  const pil = acak(soal.pil);
-  el("tempat-pilihan").innerHTML = pil.map(p => `<button class="pilihan" data-p="${esc(p)}">${esc(p)}</button>`).join("");
+  el("info-soal").textContent = infoSoalTeks();
+  const mode = ST.qMode || "arti";
+  if(mode === "istilah"){
+    el("tempat-istilah").innerHTML = `<div style="font-size:23px;font-weight:700;color:#fff;line-height:1.45;padding:4px 2px">${esc(soal.benar)}</div><div class="kecil">Arti di atas adalah arti dari istilah…?</div>`;
+    const pengecoh = acak(BANK.map((b, i) => i).filter(i => i !== bankIdx)).slice(0, 3).map(i => BANK[i]);
+    const pil = acak([soal].concat(pengecoh));
+    el("tempat-pilihan").innerHTML = pil.map(b => `<button class="pilihan" data-p="${esc(b.jp)}"><ruby>${esc(b.jp)}<rt>${esc(b.yomi)}</rt></ruby></button>`).join("");
+    nilaiJawaban = (p) => p === soal.jp;
+  } else if(mode === "bs"){
+    const tampilBank = BANK[ST.qShow] || soal;
+    el("tempat-istilah").innerHTML = `<div class="jp"><ruby>${esc(soal.jp)}<rt>${esc(soal.yomi)}</rt></ruby></div><div class="kecil">Pernyataan ini BENAR atau SALAH?</div><div style="font-size:20px;font-weight:700;color:#fef9c3;margin-top:8px">“Artinya: ${esc(tampilBank.benar)}”</div>`;
+    el("tempat-pilihan").innerHTML = `<button class="pilihan" data-p="benar" style="text-align:center;font-size:21px">✔ BENAR</button><button class="pilihan" data-p="salah" style="text-align:center;font-size:21px">✖ SALAH</button>`;
+    nilaiJawaban = (p) => (p === "benar") === (ST.qShow === bankIdx);
+  } else {
+    el("tempat-istilah").innerHTML = `<div class="jp"><ruby>${esc(soal.jp)}<rt>${esc(soal.yomi)}</rt></ruby></div><div class="kecil">Istilah ini artinya…?</div>`;
+    const pil = acak(soal.pil);
+    el("tempat-pilihan").innerHTML = pil.map(p => `<button class="pilihan" data-p="${esc(p)}">${esc(p)}</button>`).join("");
+    nilaiJawaban = (p) => p === soal.benar;
+  }
   el("tempat-pilihan").querySelectorAll("button").forEach(b => b.onclick = () => jawab(b.dataset.p, b));
   clearInterval(timerInterval);
   timerInterval = setInterval(() => {
@@ -346,19 +530,36 @@ function tampilSoal(){
 
 function jawab(pilihan, tombol){
   if(!ST.qOpen || soalTampil !== ST.qn || jawabanku !== null || kunciUI) return;
-  const soal = BANK[ST.order[ST.qn]];
-  const ok = pilihan === soal.benar;
+  const ok = nilaiJawaban(pilihan);
   jawabanku = pilihan;
+  SFX.bel();
+  const lm = el(myP === "P1" ? "lampu-P1" : "lampu-P2"); if(lm) lm.classList.add("nyala");
   tombol.classList.add(ok ? "benarPilih" : "salahPilih");
   if(ok) SFX.kena(); else SFX.meleset();
   if(!ok){ kunciUI = true; el("tempat-pilihan").querySelectorAll("button").forEach(b => b.disabled = true); }
   kirim({ t: "ans", n: ST.qn, p: myP, ok });
 }
 
+function indikatorTeks(p){
+  const bag = [];
+  if(ST.streak && ST.streak[p] >= 2) bag.push("🔥 Combo ×" + ST.streak[p]);
+  if(ST.shield && ST.shield[p]) bag.push("🛡️ Perisai siap");
+  return bag.join("  ");
+}
+function gambarHpBar(id, hp){
+  const b = el(id); if(!b) return;
+  const pct = Math.max(0, hp / DUEL.MAXHP * 100);
+  b.style.width = pct + "%";
+  b.style.background = pct > 50 ? "linear-gradient(90deg,#22c55e,#4ade80)" : (pct > 25 ? "linear-gradient(90deg,#f59e0b,#fbbf24)" : "linear-gradient(90deg,#dc2626,#f87171)");
+}
 function gambarPetarung(){
   el("nama-P1").textContent = namaP("P1"); el("nama-P2").textContent = namaP("P2");
   el("hp-P1").textContent = hati(ST.hp.P1); el("hp-P2").textContent = hati(ST.hp.P2);
-  if(ST.qn >= 0) el("info-soal").textContent = `Soal ${Math.min(ST.qn + 1, ST.order.length)} dari ${ST.order.length}`;
+  gambarHpBar("hpbar-P1", ST.hp.P1); gambarHpBar("hpbar-P2", ST.hp.P2);
+  el("indikator-P1").textContent = indikatorTeks("P1"); el("indikator-P2").textContent = indikatorTeks("P2");
+  el("kotak-P1").classList.toggle("kritis", ST.hp.P1 <= 2 && ST.hp.P1 > 0);
+  el("kotak-P2").classList.toggle("kritis", ST.hp.P2 <= 2 && ST.hp.P2 > 0);
+  if(ST.qn >= 0) el("info-soal").textContent = infoSoalTeks();
 }
 
 function gambarBaner(){
@@ -366,9 +567,19 @@ function gambarBaner(){
   if(ST.qOpen || r === undefined){ return; }
   clearInterval(timerInterval); el("palang-waktu").style.width = "0%"; el("detik").textContent = "";
   el("tempat-pilihan").querySelectorAll("button").forEach(x => x.disabled = true);
+  const lh = ST.lastHit;
   if(r === "none"){ b.className = "baner netral"; b.textContent = "⏱️ Tidak ada serangan yang kena — lanjut soal berikutnya!"; }
-  else if(r === myP){ b.className = "baner kena"; b.textContent = "⚔️ KENA! Seranganmu masuk — nyawa lawan berkurang!"; if(navigator.vibrate) navigator.vibrate(80); }
-  else { b.className = "baner meleset"; b.textContent = `💥 Kena serangan ${namaP(r)}! Nyawamu berkurang.`; }
+  else if(lh && lh.blocked){
+    if(r === myP){ b.className = "baner netral"; b.textContent = "🛡️ Seranganmu DITAHAN perisai lawan!"; }
+    else { b.className = "baner kena"; b.textContent = "🛡️ Perisaimu menahan serangan lawan!"; SFX.perisai(); }
+  }
+  else if(r === myP){
+    b.className = "baner kena";
+    b.textContent = (lh && lh.combo) ? `⚔️🔥 COMBO! Seranganmu ${lh.dmg} kerusakan — nyawa lawan berkurang!` : "⚔️ KENA! Seranganmu masuk — nyawa lawan berkurang!";
+    if(lh && lh.combo) SFX.combo();
+    if(navigator.vibrate) navigator.vibrate(80);
+  }
+  else { b.className = "baner meleset"; b.textContent = `💥 Kena serangan ${namaP(r)}${(lh && lh.combo) ? " — COMBO lawan!" : ""} Nyawamu berkurang.`; }
   b.style.display = "block";
 }
 
@@ -433,6 +644,11 @@ const SFX = (() => {
     meleset(){ nada(320, 0, 0.28, "sawtooth", 0.22, 110); },
     aduh(){ urutan([[392, 0, 0.12], [311, 0.11, 0.26]], "triangle", 0.5); },
     tik(){ nada(1200, 0, 0.04, "square", 0.15); },
+    combo(){ urutan([[784, 0, 0.08], [988, 0.07, 0.08], [1175, 0.14, 0.08], [1568, 0.21, 0.22]], "square", 0.3); },
+    perisai(){ nada(1400, 0, 0.1, "square", 0.2); nada(900, 0.09, 0.16, "triangle", 0.3); },
+    jantung(){ nada(58, 0, 0.14, "sine", 0.9, 40); nada(52, 0.22, 0.12, "sine", 0.7, 38); },
+    ronde(){ urutan([[659, 0, 0.1], [659, 0.14, 0.1], [880, 0.28, 0.24]], "triangle", 0.4); },
+    bel(){ nada(1568, 0, 0.22, "sine", 0.45); nada(2093, 0.02, 0.16, "sine", 0.22); nada(2637, 0.03, 0.1, "sine", 0.12); },
     menang(){ urutan([[523, 0, 0.13], [659, 0.12, 0.13], [784, 0.24, 0.13], [1047, 0.36, 0.3], [784, 0.66, 0.12], [1047, 0.78, 0.44]], "square", 0.3); },
     kalah(){ urutan([[440, 0, 0.2], [392, 0.2, 0.2], [330, 0.4, 0.4]], "sine", 0.35); },
     seri(){ urutan([[523, 0, 0.15], [523, 0.18, 0.27]], "sine", 0.35); }
