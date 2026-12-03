@@ -93,6 +93,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <div id="info-tautan" class="kecil" style="display:none;text-align:left;margin-top:14px"></div>
     <div class="salah" id="salah-kode" style="display:none"></div>
     <button class="utama" id="btn-masuk" style="font-size:21px;padding:16px 0">⚔️ Masuk</button>
+    <button id="btn-demo" style="font-size:16.5px">🎮 Coba Mode Demo (main sendiri)</button>
+    <div class="kecil" style="margin-top:6px">Mode demo: lawanmu Bot Biru dari komputer — tanpa perlu teman, tanpa koneksi.</div>
     <div class="kecil" style="margin-top:12px">Kode kosong → kamu membuat ruangan, jadi Pejuang 🔴 Merah.<br>Kode terisi → kamu bergabung ke ruangan teman, jadi Pejuang 🔵 Biru.</div>
   </div>
 </div>
@@ -118,6 +120,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
 <!-- DUEL -->
 <div id="layar-duel" style="display:none">
+  <div id="lencana-demo" style="display:none;text-align:center;background:#7c2d12;color:#fde68a;font-weight:800;border-radius:99px;padding:6px 10px;margin-bottom:10px;font-size:15px;letter-spacing:.5px">🎮 MODE DEMO — main sendiri lawan Bot Biru</div>
   <div class="petarung">
     <div class="kotak merah" id="kotak-P1"><div class="sudut">PODIUM 🔴 MERAH</div><div class="lampu" id="lampu-P1"></div><div class="nm" id="nama-P1">Pejuang 1</div><div class="hpbar"><i id="hpbar-P1"></i></div><div class="hp" id="hp-P1"></div><div class="indikator" id="indikator-P1"></div></div>
     <div class="vs">VS</div>
@@ -311,7 +314,14 @@ function sambung(){
   klien.on("offline", () => setStatusNet("🟡 Koneksi terputus — menyambung ulang…"));
   klien.on("reconnect", () => setStatusNet("🟡 Menyambung ulang…"));
 }
-function kirim(ev){ if(klien && klien.connected) klien.publish(topik, JSON.stringify(ev)); }
+let modeDemo = false, timerBot = null;
+function kirim(ev){
+  if(modeDemo){ // mode demo: semua event beredar lokal saja — MQTT tidak dipakai sama sekali
+    setTimeout(() => { ST = DUEL.apply(ST, ev); sesudahEvent(ev); }, 30);
+    return;
+  }
+  if(klien && klien.connected) klien.publish(topik, JSON.stringify(ev));
+}
 
 function masukRuangan(sebagai, kode){
   namaSaya = (el("nama").value || "").trim() || (sebagai === "P1" ? "Pejuang 1" : "Pejuang 2");
@@ -356,6 +366,36 @@ el("btn-masuk").onclick = () => {
     masukRuangan("P1", String(Math.floor(1000 + Math.random() * 9000)));
   }
 };
+// ===== MODE DEMO — main sendiri lawan Bot Biru, sepenuhnya lokal =====
+el("btn-demo").onclick = () => {
+  simpanNama();
+  modeDemo = true;
+  // putuskan koneksi MQTT yang terbuka saat halaman dimuat: demo tidak memakai jaringan sama sekali
+  try{ if(klien){ klien.end(true); klien = null; } }catch(e){}
+  setStatusNet("🎮 Mode demo — main sendiri, tanpa koneksi");
+  namaSaya = (el("nama").value || "").trim() || "Pejuang 1";
+  myP = "P1"; kodeRoom = "DEMO"; topik = "";
+  el("kode-ruangan").textContent = "DEMO";
+  el("peran-tunggu").textContent = "Kamu Pejuang 🔴 Merah";
+  el("label-kode").textContent = "🎮 MODE DEMO — MAIN SENDIRI LAWAN KOMPUTER";
+  el("blok-bagi").style.display = "none";
+  el("lencana-demo").style.display = "block";
+  tampil("layar-tunggu");
+  kirim({ t: "join", p: "P1", name: namaSaya });
+  setTimeout(() => kirim({ t: "join", p: "P2", name: "Bot Biru" }), 250);
+};
+// Bot Biru: menjawab tiap soal setelah jeda acak 1,2–4 detik sejak soal tampil,
+// dengan ketepatan ±65% — aturan combo/perisai/ronde berlaku sama seperti manusia
+function jadwalBot(){
+  clearTimeout(timerBot);
+  const n = ST.qn;
+  const jedaBot = 1200 + Math.random() * 2800;
+  const tungguMs = Math.max(0, ST.qTs - Date.now()) + jedaBot;
+  timerBot = setTimeout(() => {
+    if(!modeDemo || ST.winner || !ST.qOpen || ST.qn !== n) return;
+    kirim({ t: "ans", n, p: "P2", ok: Math.random() < 0.65 });
+  }, tungguMs);
+}
 el("btn-salin").onclick = () => {
   const selesai = () => { el("btn-salin").textContent = "✅ Tautan Tersalin"; setTimeout(() => { el("btn-salin").textContent = "📋 Salin Tautan"; }, 2200); };
   if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(el("tautan-bagi").textContent).then(selesai).catch(() => {}); }
@@ -401,6 +441,9 @@ function gambarTunggu(){
     el("btn-mulai").style.display = "none";
     el("catatan-tunggu").textContent = ada1 ? "Kamu sudah masuk. Tunggu Pejuang Merah menekan MULAI DUEL…" : "Menghubungi ruangan… pastikan kodenya benar. Kalau lama tidak tersambung, tekan ← Keluar Ruangan lalu periksa lagi kodenya.";
   }
+  if(modeDemo){
+    el("catatan-tunggu").textContent = ada2 ? "Bot Biru (komputer) sudah siap di podium Biru — tekan MULAI DUEL!" : "Menyiapkan Bot Biru…";
+  }
 }
 
 function sesudahEvent(ev){
@@ -410,7 +453,7 @@ function sesudahEvent(ev){
   if(ev.t === "start" || ev.t === "reset"){ suaraAkhir = false; rondeTerakhir = 1; prevShield = { P1: false, P2: false }; }
   if(ST.phase === "lobby"){ tampil("layar-tunggu"); gambarTunggu(); }
   if(ST.phase === "battle"){ tampil("layar-duel"); gambarPetarung(); }
-  if(ev.t === "q"){ siapkanSoal(); }
+  if(ev.t === "q"){ siapkanSoal(); if(modeDemo) jadwalBot(); }
   if(ev.t === "ans" || ev.t === "to"){ gambarPetarung(); gambarBaner(); }
   if(ev.t === "ans" && !ST.winner && ST.hp[myP] <= 2 && ST.hp[myP] > 0) SFX.jantung();
   if(ev.t === "ans"){
