@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuis Bareng — 認知症の理解 (Q81–85)</title>
+<style>
+body{margin:0;background:#f3f1ec;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+.wrap{max-width:640px;margin:0 auto;padding:14px 12px 40px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="kb" style="box-sizing:border-box;font-family:inherit;color:#222222;">
+<style>
+#kb *{box-sizing:border-box}
+#kb .hdr{background:#ffffff;border:1px solid #dddddd;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+#kb .hdr h2{margin:0 0 4px;font-size:16px}
+#kb .hdr p{margin:2px 0;color:#666666;font-size:13px}
+#kb .istilah{background:#f3f1ec;border:1px solid #dddddd;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px;line-height:1.65}
+#kb .istilah b{color:#0f766e}
+#kb .q{background:#ffffff;border:1px solid #dddddd;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+#kb .qnum{font-size:12px;font-weight:700;color:#0f766e;letter-spacing:.04em}
+#kb .stem{font-size:15px;line-height:2.1;margin:6px 0 10px}
+#kb ruby rt{font-size:.55em}
+#kb .opt{display:block;width:100%;text-align:left;background:#f3f1ec;color:#222222;border:1px solid #dddddd;border-radius:9px;padding:9px 11px;margin:6px 0;font-size:14px;line-height:1.9;cursor:pointer}
+#kb .opt:hover{border-color:#0f766e}
+#kb .opt:disabled{cursor:default;opacity:.92}
+#kb .opt.ok{border-color:#2f9e44;background:rgba(46,158,68,.14)}
+#kb .opt.bad{border-color:#e03131;background:rgba(224,49,49,.10)}
+#kb .opt .no{font-weight:700;margin-right:6px}
+#kb .expl{display:none;margin-top:10px;border-top:1px dashed #dddddd;padding-top:10px;font-size:13.5px;line-height:1.75}
+#kb .expl.show{display:block}
+#kb .expl .row{margin:5px 0}
+#kb .expl .mk{font-weight:700}
+#kb .expl .mk.ok{color:#2f9e44}
+#kb .expl .mk.bad{color:#e03131}
+#kb .poin{margin-top:9px;background:#f3f1ec;border-left:3px solid #0f766e;border-radius:0 8px 8px 0;padding:8px 10px;font-size:13.5px;line-height:1.7}
+#kb .verdict{font-size:14px;font-weight:700;margin:8px 0 2px}
+#kb .verdict.ok{color:#2f9e44}
+#kb .verdict.bad{color:#e03131}
+#kb .foot{background:#ffffff;border:1px solid #dddddd;border-radius:12px;padding:12px 14px;text-align:center}
+#kb .score{font-size:16px;font-weight:700;margin-bottom:8px}
+#kb .btn{background:#0f766e;color:#ffffff;border:none;border-radius:9px;padding:9px 18px;font-size:14px;font-weight:700;cursor:pointer}
+#kb .btn.ghost{background:#f3f1ec;color:#222222;border:1px solid #dddddd;margin-left:8px}
+</style>
+<div class="hdr">
+<h2>Belajar Bareng — 認知症の理解</h2>
+<p>Soal asli 第38回介護福祉士国家試験 Q81–85 · 5 soal · 二人で一緒に解いてみましょう</p>
+<p>Soal dan pilihan Bahasa Jepang asli (seperti di ujian). Pembahasan Bahasa Indonesia, supaya Ray bisa ikut paham.</p>
+</div>
+<div class="istilah"><b>Kotak Istilah</b><br>
+<b>妄想</b> — keyakinan yang salah tapi diyakini kuat &nbsp;·&nbsp; <b>被害妄想</b> — merasa dirugikan / dicuri &nbsp;·&nbsp; <b>嫉妬妄想</b> — cemburu, merasa pasangan selingkuh &nbsp;·&nbsp; <b>心気妄想</b> — merasa sakit padahal tidak ada penyakit &nbsp;·&nbsp; <b>カプグラ症候群</b> — merasa orang dekat diganti sosok palsu &nbsp;·&nbsp; <b>BPSD</b> — gejala perilaku &amp; psikis demensia (徘徊, waham, halusinasi…) &nbsp;·&nbsp; <b>中核症状</b> — gejala inti demensia (lupa, disorientasi) &nbsp;·&nbsp; <b>徘徊</b> — berkeliaran tanpa tujuan
+</div>
+<div id="qs"></div>
+<div class="foot">
+<div class="score" id="score">Jawab dulu 5 soal di atas.</div>
+<button class="btn" id="doneBtn" type="button">Selesai — Lihat Skor</button>
+<button class="btn ghost" id="resetBtn" type="button">Ulangi</button>
+<div id="final" style="margin-top:8px;font-size:13.5px;color:#666666;line-height:1.7"></div>
+</div>
+<script>
+(function(){
+var DATA = [{"n": 81, "stem": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>記述<rt>きじゅつ</rt></ruby>のうち，<ruby>認知症<rt>にんちしょう</rt></ruby>（dementia）のある<ruby>人<rt>ひと</rt></ruby>にみられる<ruby>妄想<rt>もうそう</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>として，<ruby>最<rt>もっと</rt></ruby>も<ruby>適切<rt>てきせつ</rt></ruby>なものを1つ<ruby>選<rt>えら</rt></ruby>びなさい。", "opts": ["<ruby>自分<rt>じぶん</rt></ruby>でしまい<ruby>忘<rt>わす</rt></ruby>れた<ruby>物<rt>もの</rt></ruby>が<ruby>見<rt>み</rt></ruby>つからず，<ruby>誰<rt>だれ</rt></ruby>かが<ruby>盗<rt>ぬす</rt></ruby>んだと<ruby>思<rt>おも</rt></ruby>い<ruby>込<rt>こ</rt></ruby>むのは，<ruby>嫉妬妄想<rt>しっともうそう</rt></ruby>である。", "<ruby>孫<rt>まご</rt></ruby>と<ruby>会<rt>あ</rt></ruby>って<ruby>話<rt>はなし</rt></ruby>をしたにもかかわらず，<ruby>孫<rt>まご</rt></ruby>にずっと<ruby>会<rt>あ</rt></ruby>わせてもらえていないと<ruby>主<rt>しゅ</rt></ruby><ruby>張<rt>ちょう</rt></ruby>するのは，カプグラ<ruby>症候群<rt>しょうこうぐん</rt></ruby>である。", "<ruby>介護支援専門員<rt>かいごしえんせんもんいん</rt></ruby>（ケアマネジャー）と<ruby>妻<rt>つま</rt></ruby>が<ruby>話<rt>はな</rt></ruby>しているのを<ruby>見<rt>み</rt></ruby>て，<ruby>妻<rt>つま</rt></ruby>の<ruby>浮気相手<rt>うわきあいて</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>い<ruby>込<rt>こ</rt></ruby>むのは，<ruby>幻<rt>まぼろし</rt></ruby>の<ruby>同居人<rt>どうきょにん</rt></ruby>である。", "<ruby>家族<rt>かぞく</rt></ruby>など<ruby>身近<rt>みぢか</rt></ruby>な<ruby>人<rt>ひと</rt></ruby>がよく<ruby>似<rt>に</rt></ruby>た<ruby>偽物<rt>にせもの</rt></ruby>と<ruby>入<rt>い</rt></ruby>れ<ruby>替<rt>か</rt></ruby>わっていると<ruby>主張<rt>しゅちょう</rt></ruby>するのは，<ruby>被害妄<rt>ひがいもう</rt></ruby><ruby>想<rt>そう</rt></ruby>である。", "<ruby>身体的疾患<rt>しんたいてきしっかん</rt></ruby>がないにもかかわらず，<ruby>自分<rt>じぶん</rt></ruby>が<ruby>病気<rt>びょうき</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>い<ruby>込<rt>こ</rt></ruby>むのは，<ruby>心気妄想<rt>しんきもうそう</rt></ruby>である。"], "key": 5, "poin": "Jangkar: tiap nama waham punya contoh khas — barang hilang lalu yakin dicuri = 被害妄想; pasangan selingkuh = 嫉妬妄想; orang dekat diganti sosok palsu = カプグラ; merasa sakit tanpa penyakit = 心気妄想.", "expl": ["Barang yang disimpan sendiri lalu hilang, lalu yakin ada yang mencuri = 被害妄想 (waham dirugikan), bukan 嫉妬妄想 (waham cemburu).", "Bertemu cucu tapi mengaku tidak pernah dipertemukan = bukan カプグラ. カプグラ itu merasa orang dekat diganti sosok palsu yang mirip.", "Melihat care manager bicara dengan istri lalu yakin itu selingkuhan istri = 嫉妬妄想 (waham cemburu), bukan 幻の同居人 (penghuni rumah khayalan).", "Merasa keluarga diganti sosok palsu yang mirip = カプグラ症候群, bukan 被害妄想.", "Tidak ada penyakit fisik tapi yakin dirinya sakit = 心気妄想 (waham hipokondria)."]}, {"n": 82, "stem": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>記述<rt>きじゅつ</rt></ruby>のうち，<ruby>認知症<rt>にんちしょう</rt></ruby>（dementia）の<ruby>人<rt>ひと</rt></ruby>への<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>みとその<ruby>説明<rt>せつめい</rt></ruby>として，<ruby>最<rt>もっと</rt></ruby>も<ruby>適切<rt>てきせつ</rt></ruby>なものを1つ<ruby>選<rt>えら</rt></ruby>びなさい。", "opts": ["<ruby>本人<rt>ほんにん</rt></ruby>ミーティングでは，<ruby>当事者<rt>とうじしゃ</rt></ruby>たちが<ruby>語<rt>かた</rt></ruby>り<ruby>合<rt>あ</rt></ruby>い<ruby>社会<rt>しゃかい</rt></ruby>に<ruby>発信<rt>はっしん</rt></ruby>も<ruby>行<rt>おこな</rt></ruby>う。", "<ruby>認知症初期集中支援<rt>にんちしょうしょきしゅうちゅうしえん</rt></ruby>チームは，<ruby>要介護認定<rt>ようかいごにんてい</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>う。", "<ruby>若年性<rt>じゃくねんせい</rt></ruby><ruby>認知症支援<rt>にんちしょうしえん</rt></ruby>コーディネーターは，<ruby>認知症<rt>にんちしょう</rt></ruby>（dementia）の<ruby>診断<rt>しんだん</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>う。", "<ruby>認知症疾患医療<rt>にんちしょうしっかんいりょう</rt></ruby>センターは，<ruby>地域<rt>ちいき</rt></ruby>ケア<ruby>会議<rt>かいぎ</rt></ruby>を<ruby>開催<rt>かいさい</rt></ruby>する。", "<ruby>認知症<rt>にんちしょう</rt></ruby>カフェは，<ruby>認知症<rt>にんちしょう</rt></ruby><ruby>介護指導者<rt>かいごしどうしゃ</rt></ruby>を<ruby>養成<rt>ようせい</rt></ruby>する。"], "key": 1, "poin": "Jangkar: hafal fungsi tiap lembaga — yang bersuara dari orangnya sendiri itu 本人ミーティング; tim, koordinator, pusat medis, dan kafe jangan ditukar perannya.", "expl": ["本人ミーティング: orang dengan demensia sendiri yang berkumpul, saling bercerita, dan menyuarakan pendapat ke masyarakat.", "認知症初期集中支援チーム: tim dukungan intensif tahap awal — tugasnya deteksi dini dan dukungan, BUKAN melakukan 要介護認定 (itu urusan pemerintah daerah / komite sertifikasi).", "若年性認知症支援コーディネーター: mengoordinasi dukungan untuk demensia usia muda — BUKAN mendiagnosis.", "認知症疾患医療センター: pusat medis spesialis untuk diagnosis dan pengobatan — BUKAN penyelenggara 地域ケア会議.", "認知症カフェ: tempat berkumpul dan berkonsultasi santai bagi orang dengan demensia dan keluarga — BUKAN tempat melatih 介護指導者."]}, {"n": 83, "stem": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>記述<rt>きじゅつ</rt></ruby>のうち，<ruby>認知症<rt>にんちしょう</rt></ruby>（dementia）の<ruby>行動<rt>こうどう</rt></ruby>・<ruby>心理症状<rt>しんりしょうじょう</rt></ruby>（ＢＰＳＤ）に<ruby>該当<rt>がいとう</rt></ruby>するものとして，<ruby>最<rt>もっと</rt></ruby>も<ruby>適切<rt>てきせつ</rt></ruby>なものを1つ<ruby>選<rt>えら</rt></ruby>びなさい。", "opts": ["10<ruby>分前<rt>ぷんまえ</rt></ruby>に<ruby>施設職員<rt>しせつしょくいん</rt></ruby>が<ruby>挨拶<rt>あいさつ</rt></ruby>しに<ruby>来<rt>き</rt></ruby>たことを，<ruby>覚<rt>おぼ</rt></ruby>えていない。", "<ruby>病院<rt>びょういん</rt></ruby>にいるのに，<ruby>自宅<rt>じたく</rt></ruby>にいると<ruby>思<rt>おも</rt></ruby>っている。", "<ruby>通所介護<rt>つうしょかいご</rt></ruby>（デイサービス）を<ruby>利用中<rt>りようちゅう</rt></ruby>に，<ruby>出口<rt>でぐち</rt></ruby>を<ruby>探<rt>さが</rt></ruby>して<ruby>歩<rt>ある</rt></ruby>き<ruby>回<rt>まわ</rt></ruby>る。", "<ruby>薬<rt>くすり</rt></ruby>を<ruby>処方<rt>しょほう</rt></ruby>されても，<ruby>服薬管理<rt>ふくやくかんり</rt></ruby>ができない。", "<ruby>入浴<rt>にゅうよく</rt></ruby>を<ruby>促<rt>うなが</rt></ruby>すと，<ruby>湯<rt>ゆ</rt></ruby>につかるだけで<ruby>出<rt>で</rt></ruby>てくる。"], "key": 3, "poin": "Jangkar: BPSD = gejala perilaku dan psikis (徘徊, waham, halusinasi, kekerasan, susah tidur). Lupa dan disorientasi itu 中核症状 (gejala inti), bukan BPSD.", "expl": ["Lupa sapaan 10 menit lalu = 記憶障害, gejala inti (中核症状), bukan BPSD.", "Merasa di rumah padahal di rumah sakit = 見当識障害 (disorientasi), gejala inti, bukan BPSD.", "Berkeliaran mencari pintu keluar di day service = 徘徊, salah satu BPSD.", "Tidak bisa mengatur minum obat = lebih ke gangguan fungsi pelaksana / ingatan (gejala inti), bukan BPSD khas.", "Masuk bak mandi lalu langsung keluar = bukan BPSD khas; lebih ke masalah ADL / fungsi pelaksana."]}, {"n": 84, "stem": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>記述<rt>きじゅつ</rt></ruby>のうち，アルツハイマー<ruby>型認知症<rt>がたにんちしょう</rt></ruby>（dementia of the Alzheimer’stype）の<ruby>説明<rt>せつめい</rt></ruby>として，<ruby>最<rt>もっと</rt></ruby>も<ruby>適切<rt>てきせつ</rt></ruby>なものを1つ<ruby>選<rt>えら</rt></ruby>びなさい。", "opts": ["<ruby>古<rt>ふる</rt></ruby>い<ruby>記憶<rt>きおく</rt></ruby>から<ruby>障害<rt>しょうがい</rt></ruby>され，<ruby>徐々<rt>じょじょ</rt></ruby>に<ruby>新<rt>あたら</rt></ruby>しい<ruby>記憶<rt>きおく</rt></ruby>も<ruby>障害<rt>しょうがい</rt></ruby>される。", "<ruby>認知機能<rt>にんちきのう</rt></ruby>が<ruby>変動<rt>へんどう</rt></ruby>することが<ruby>特徴的<rt>とくちょうてき</rt></ruby>である。", "ＡＤＬ（Activities of Daily Living：<ruby>日常生活動作<rt>にちじょうせいかつどうさ</rt></ruby>）の<ruby>障害<rt>しょうがい</rt></ruby>は，<ruby>重度期以降<rt>じゅうどきいこう</rt></ruby>に<ruby>認<rt>みと</rt></ruby>められる。", "<ruby>見当識障害<rt>けんとうしきしょうがい</rt></ruby>は，<ruby>中期<rt>ちゅうき</rt></ruby><ruby>以降<rt>いこう</rt></ruby>に<ruby>認<rt>みと</rt></ruby>められる。", "<ruby>記憶障害<rt>きおくしょうがい</rt></ruby>は，<ruby>初期<rt>しょき</rt></ruby>から<ruby>認<rt>みと</rt></ruby>められる。"], "key": 5, "poin": "Jangkar Alzheimer: ingatan BARU runtuh duluan, ingatan lama awet. Pilihan 1 kebalikannya.", "expl": ["Terbalik: pada Alzheimer ingatan LAMA awet lebih lama, ingatan BARU yang runtuh duluan.", "Fungsi kognisi yang berfluktuasi (naik-turun) = ciri khas demensia Lewy, bukan Alzheimer.", "Gangguan ADL baru di tahap berat = salah; gangguan ADL sudah muncul sejak tahap sedang (tahap ringan sudah ada gangguan IADL).", "Disorientasi baru di tahap tengah = salah; disorientasi waktu sudah muncul sejak awal.", "Gangguan ingatan sudah tampak sejak tahap awal."]}, {"n": 85, "stem": "<ruby>次<rt>つぎ</rt></ruby>のうち，レビー<ruby>小体型認知症<rt>しょうたいがたにんちしょう</rt></ruby>（dementia with Lewy bodies）の<ruby>症状<rt>しょうじょう</rt></ruby>として，<ruby>最<rt>もっと</rt></ruby>も<ruby>適切<rt>てきせつ</rt></ruby>なものを1つ<ruby>選<rt>えら</rt></ruby>びなさい。", "opts": ["ノンレム<ruby>睡眠行動障害<rt>すいみんこうどうしょうがい</rt></ruby>による<ruby>大声<rt>おおごえ</rt></ruby>", "<ruby>自律神経症状<rt>じりつしんけいしょうじょう</rt></ruby>による<ruby>起立性低血圧<rt>きりつせいていけつあつ</rt></ruby>（orthostatic hypotension）", "<ruby>聴覚認知機能<rt>ちょうかくにんちきのう</rt></ruby>の<ruby>障害<rt>しょうがい</rt></ruby>による<ruby>幻聴<rt>げんちょう</rt></ruby>", "<ruby>側頭葉<rt>そくとうよう</rt></ruby>の<ruby>萎縮<rt>いしゅく</rt></ruby>による<ruby>意味性失語<rt>いみせいしつご</rt></ruby>", "<ruby>嚥下機能<rt>えんげきのう</rt></ruby>の<ruby>促進<rt>そくしん</rt></ruby>による<ruby>食欲増加<rt>しょくよくぞうか</rt></ruby>"], "key": 2, "poin": "Jangkar Lewy: halusinasi visual yang terasa nyata + gejala mirip Parkinson + kognisi naik-turun + gangguan otonom (hipotensi ortostatik) + gangguan tidur REM (bukan non-REM).", "expl": ["Jebakan kata: yang khas pada Lewy adalah レム睡眠行動障害 (gangguan perilaku tidur REM), bukan ノンレム.", "Gangguan saraf otonom → hipotensi ortostatik (pusing saat berdiri).", "Halusinasi pendengaran (幻聴) bukan ciri Lewy — yang khas adalah halusinasi PENGLIHATAN (幻視) yang terasa nyata.", "Afasia semantik akibat atrofi lobus temporal = demensia frontotemporal, bukan Lewy.", "Nafsu makan meningkat karena fungsi menelan membaik = salah; pada Lewy justru ada gangguan menelan (嚥下障害)."]}];
+var state = {answers:{}};
+try{ var _s = JSON.parse(localStorage.getItem('kuis-81-85') || 'null'); if(_s && _s.answers) state = _s; }catch(e){}
+function save(){ try{ localStorage.setItem('kuis-81-85', JSON.stringify(state)); }catch(e){} }
+function esc(s){ return s; }
+function render(){
+  var box = document.getElementById('qs');
+  var html = '';
+  DATA.forEach(function(q){
+    var ans = state.answers[q.n];
+    html += '<div class="q"><div class="qnum">問題 ' + q.n + ' · 認知症の理解</div><div class="stem">' + q.stem + '</div>';
+    q.opts.forEach(function(o, idx){
+      var n = idx + 1, cls = 'opt', dis = '';
+      if(ans){
+        dis = ' disabled';
+        if(n === q.key) cls += ' ok';
+        else if(n === ans) cls += ' bad';
+      }
+      html += '<button type="button" class="' + cls + '" data-q="' + q.n + '" data-n="' + n + '"' + dis + '><span class="no">' + n + '.</span>' + o + '</button>';
+    });
+    if(ans){
+      var ok = ans === q.key;
+      html += '<div class="verdict ' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'Benar!' : 'Belum tepat — jawaban benar: ' + q.key) + '</div>';
+      html += '<div class="expl show">';
+      q.opts.forEach(function(o, idx){
+        var n = idx + 1;
+        html += '<div class="row"><span class="mk ' + (n === q.key ? 'ok' : 'bad') + '">' + (n === q.key ? '✓' : '✗') + ' ' + n + '.</span> ' + q.expl[idx] + '</div>';
+      });
+      html += '<div class="poin"><b>Poin ujian:</b> ' + q.poin + '</div></div>';
+    }
+    html += '</div>';
+  });
+  box.innerHTML = html;
+  box.querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click', function(){
+      state.answers[+b.getAttribute('data-q')] = +b.getAttribute('data-n');
+      save(); render(); updateScore();
+    });
+  });
+  updateScore();
+}
+function updateScore(){
+  var done = 0, right = 0;
+  DATA.forEach(function(q){
+    if(state.answers[q.n]){ done++; if(state.answers[q.n] === q.key) right++; }
+  });
+  document.getElementById('score').textContent = done === 0 ? 'Jawab dulu 5 soal di atas.' : ('Terjawab ' + done + '/5 · Benar ' + right);
+}
+document.getElementById('doneBtn').addEventListener('click', function(){
+  var done = 0, right = 0, wrong = [];
+  DATA.forEach(function(q){
+    if(state.answers[q.n]){ done++; if(state.answers[q.n] === q.key) right++; else wrong.push(q.n); }
+    else wrong.push(q.n);
+  });
+  var f = document.getElementById('final');
+  if(done < 5){ f.textContent = 'Masih ada ' + (5 - done) + ' soal belum dijawab. Jawab dulu semuanya, baru lihat skor.'; return; }
+  f.textContent = 'Selesai! Skor: ' + right + '/5.' + (wrong.length ? ' Yang perlu diulang: soal ' + wrong.join(', ') + ' — baca lagi pembahasannya di atas.' : ' Sempurna — semua benar!');
+});
+document.getElementById('resetBtn').addEventListener('click', function(){
+  state = {answers:{}}; save();
+  document.getElementById('final').textContent = '';
+  render();
+});
+render();
+})();
+</script>
+</div>
+
+</div>
+</body>
+</html>
